@@ -1,6 +1,6 @@
 import Link from "next/link";
+import { MealPhoto } from "@/components/meal-photo";
 import { RecipeSeed } from "@/components/recipe-seed";
-import { VegPeek } from "@/components/veg-peek";
 import { getSessionActor } from "@/lib/auth/session";
 import { getRepository } from "@/lib/data/get-repository";
 import { listRecipes } from "@/lib/services/recipes";
@@ -35,8 +35,8 @@ export default async function RecipesPage() {
       ) : (
         <div className="recipe-grid">
           {recipes.map((recipe) => (
-            <Link key={recipe.id} href={`/recipes/${recipe.id}`} className="card recipe-card">
-              {recipe.hiddenVegNotes ? <VegPeek seed={recipe.title} /> : null}
+            <Link key={recipe.id} href={`/recipes/${recipe.id}`} prefetch className="card recipe-card">
+              <MealPhoto title={recipe.title} imageUrl={recipe.imageUrl} />
               <div className="split">
                 <h2>{recipe.title}</h2>
                 <span className="note">

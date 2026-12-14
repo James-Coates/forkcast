@@ -86,6 +86,7 @@ export async function generateDeck(ctx: Ctx, input: { steer?: Steer; skipTitles?
       hiddenVegNotes: recipe.hiddenVegNotes,
       mealType: recipe.mealType,
       favourite: recipe.favourite,
+      imageUrl: recipe.imageUrl,
       feedback: latest.get(recipe.id)?.sentiment ?? null,
     })),
     ideas: [...classics, ...fresh],

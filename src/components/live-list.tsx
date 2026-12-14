@@ -3,14 +3,18 @@
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
 import { createBrowserClient } from "@supabase/ssr";
+import { refreshHushed } from "@/components/list-bus";
 
 export function LiveList({ householdId, mode }: { householdId: string; mode: "supabase" | "poll" }) {
   const router = useRouter();
   useEffect(() => {
-    const refresh = () => router.refresh();
+    const refresh = () => {
+      if (document.hidden || refreshHushed()) return;
+      router.refresh();
+    };
     window.addEventListener("focus", refresh);
     if (mode === "poll") {
-      const timer = window.setInterval(refresh, 2500);
+      const timer = window.setInterval(refresh, 8000);
       return () => {
         window.clearInterval(timer);
         window.removeEventListener("focus", refresh);

@@ -117,6 +117,15 @@ function tagsOf(value: unknown): string[] {
   return value.map((tag) => asText(tag)).filter(Boolean).slice(0, 12);
 }
 
+const SEED_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export function starterImageUrl(seedId: string, supabaseUrl: string | undefined = process.env.NEXT_PUBLIC_SUPABASE_URL): string | null {
+  if (!SEED_ID.test(seedId)) return null;
+  const base = supabaseUrl?.trim().replace(/\/$/, "");
+  if (!base) return null;
+  return `${base}/storage/v1/object/public/recipe-images/starter/${seedId}.webp`;
+}
+
 function parseOne(value: unknown, index: number): SeedRecipe {
   const record = asRecord(value);
   if (!record) throw new ServiceError(400, `Recipe ${index + 1} is not an object`);
@@ -130,6 +139,9 @@ function parseOne(value: unknown, index: number): SeedRecipe {
   const multiplier = asNumber(pick(record, ["batchMultiplier", "batch_multiplier"]));
   const favourite = pick(record, ["favourite", "favorite", "isFavourite"]);
   const source = favourite === false || asText(pick(record, ["source"])) === "suggestion" ? "suggestion" : "manual";
+  const seedId = asText(pick(record, ["id"]));
+  const explicitImage = asText(pick(record, ["imageUrl", "image_url"]));
+  const imageUrl = explicitImage || starterImageUrl(seedId) || "";
   return {
     title,
     summary: asText(pick(record, ["description", "summary", "blurb"])),
@@ -146,6 +158,7 @@ function parseOne(value: unknown, index: number): SeedRecipe {
     servings: asNumber(pick(record, ["servings", "serves"])),
     prepMinutes: asNumber(pick(record, ["prepMinutes", "prep_minutes"])),
     cookMinutes: asNumber(pick(record, ["cookMinutes", "cook_minutes"])),
+    imageUrl,
     source,
   };
 }

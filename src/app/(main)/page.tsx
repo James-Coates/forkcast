@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Settings } from "lucide-react";
 import { AddBar } from "@/components/add-bar";
+import { HomeListPreview } from "@/components/home-list";
 import { LiveList } from "@/components/live-list";
 import { removeMealAction } from "@/app/actions";
 import { getSessionActor } from "@/lib/auth/session";
@@ -65,7 +66,7 @@ export default async function HomePage() {
         ) : (
           <p>Swipe right for dinner. A lunch or two can come along.</p>
         )}
-        <Link className="button primary" href="/plan">
+        <Link className="button primary" href="/plan" prefetch>
           {list.meals.length ? "One more?" : "Plan this week"}
         </Link>
       </section>
@@ -73,28 +74,14 @@ export default async function HomePage() {
         <h2>While you’re thinking</h2>
         <AddBar placeholder="Nappies, lemons, the good olives…" />
       </section>
-      <section className="stack">
-        <div className="split">
-          <h2>Already on the list</h2>
-          <Link href="/list">Open it</Link>
-        </div>
-        {open.length === 0 ? (
-          <p className="muted">Clear. A meal plan fills this, or add the thing you always forget.</p>
-        ) : (
-          open.map((item) => (
-            <div key={item.id} className="list-row">
-              <span className="check" aria-hidden />
-              <div>
-                <div className="name">
-                  {item.name}
-                  {item.quantityLabel ? <span className="muted"> · {item.quantityLabel}</span> : null}
-                </div>
-                <div className="small muted">{item.detail}</div>
-              </div>
-            </div>
-          ))
-        )}
-      </section>
+      <HomeListPreview
+        items={open.map((item) => ({
+          id: item.id,
+          name: item.name,
+          quantityLabel: item.quantityLabel,
+          detail: item.detail,
+        }))}
+      />
     </main>
   );
 }

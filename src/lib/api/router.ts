@@ -2,6 +2,8 @@ import { ZodError, z } from "zod";
 import { NextResponse } from "next/server";
 import { resolveActor } from "@/lib/auth/actor";
 import { getSessionActor } from "@/lib/auth/session";
+import { scheduleRecipeImage } from "@/lib/ai/images";
+import { imageSettings } from "@/lib/ai/image-prompt";
 import { draftRecipeForIdea } from "@/lib/ai/provider";
 import { getRepository } from "@/lib/data/get-repository";
 import { isSupabaseConfigured } from "@/lib/supabase/clients";
@@ -68,6 +70,7 @@ const recipeBody = z.object({
   servings: z.number().int().min(1).max(40).nullable().optional(),
   prepMinutes: z.number().int().min(0).max(600).nullable().optional(),
   cookMinutes: z.number().int().min(0).max(600).nullable().optional(),
+  imageUrl: z.string().max(500).nullable().optional(),
 });
 const stapleBody = z.object({
   name: z.string().min(1).max(60),
@@ -92,6 +95,16 @@ function toIdea(input: z.infer<typeof ideaSchema>): Idea {
 async function readJson(request: Request) {
   try {
     return await request.json();
+  } catch {
+    throw new ServiceError(400, "Expected a JSON body");
+  }
+}
+
+async function readOptionalJson(request: Request) {
+  const text = await request.text();
+  if (!text.trim()) return {};
+  try {
+    return JSON.parse(text) as unknown;
   } catch {
     throw new ServiceError(400, "Expected a JSON body");
   }
@@ -152,16 +165,30 @@ async function route(request: Request, path: string[], ctx: Ctx): Promise<unknow
     const body = await readJson(request);
     const starter = Boolean(body && typeof body === "object" && !Array.isArray(body) && (body as { starter?: boolean }).starter);
     const recipes = starter ? loadStarterRecipes() : parseSeedDocument(body);
-    return importSeedRecipes(ctx, recipes);
+    const result = await importSeedRecipes(ctx, recipes);
+    const saved = await ctx.repo.listRecipes(ctx.actor.householdId);
+    for (const recipe of saved) scheduleRecipeImage(ctx, recipe);
+    return result;
   }
   if (method === "GET" && path.length === 1 && path[0] === "recipes") return listRecipes(ctx);
   if (method === "POST" && path.length === 1 && path[0] === "recipes") {
     const body = recipeBody.parse(await readJson(request));
-    return createRecipe(ctx, { ...body, ingredients: body.ingredients.map(asIngredient) });
+    const recipe = await createRecipe(ctx, { ...body, ingredients: body.ingredients.map(asIngredient) });
+    scheduleRecipeImage(ctx, recipe);
+    return recipe;
   }
   if (method === "POST" && path[0] === "recipes" && path[1] === "from-idea") {
     const body = z.object({ idea: ideaSchema, addToWeek: z.boolean().optional() }).parse(await readJson(request));
-    return saveIdea(ctx, toIdea(body.idea), Boolean(body.addToWeek));
+    const saved = await saveIdea(ctx, toIdea(body.idea), Boolean(body.addToWeek));
+    scheduleRecipeImage(ctx, saved.recipe);
+    return saved;
+  }
+  if (method === "POST" && path[0] === "recipes" && path[1] && path[2] === "image" && path.length === 3) {
+    const body = z.object({ imageUrl: z.string().max(500).optional() }).parse(await readOptionalJson(request));
+    if (body.imageUrl) return updateRecipe(ctx, path[1], { imageUrl: body.imageUrl });
+    const recipe = await ctx.repo.getRecipe(ctx.actor.householdId, path[1]);
+    if (!recipe) throw new ServiceError(404, "Recipe not found");
+    return { id: recipe.id, pending: scheduleRecipeImage(ctx, recipe, { force: true }) };
   }
   if (path[0] === "recipes" && path[1] && path[1] !== "from-idea" && path[1] !== "import" && path.length === 2) {
     if (method === "GET") return getRecipeDetail(ctx, path[1]);
@@ -232,6 +259,7 @@ export async function dispatch(request: Request, path: string[]) {
         ok: true,
         data: isSupabaseConfigured() ? "supabase" : "local",
         ai: Boolean(process.env.LLM_API_KEY),
+        images: imageSettings().enabled,
       });
     }
     const repo = getRepository();

@@ -220,12 +220,81 @@ textarea.field { min-height: 88px; resize: vertical; }
   flex-direction: column;
 }
 .deck-art {
-  min-height: 176px;
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  position: relative;
+  min-height: 220px;
+  padding: 0;
 }
+.deck-art .meal-photo { aspect-ratio: 16 / 11; min-height: 220px; border-radius: 0; }
+.deck-art-tags {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.meal-photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #e7c39a;
+}
+.meal-photo img { object-fit: cover; }
+.meal-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 18px;
+  background:
+    radial-gradient(120% 80% at 18% 8%, rgba(255, 246, 226, 0.95), transparent 46%),
+    linear-gradient(155deg, #f6d7a8 0%, #e08a3c 46%, #c43228 100%);
+  color: #3a2018;
+}
+.meal-fallback strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.7rem;
+  line-height: 1.05;
+}
+.recipe-card .meal-photo { margin: -18px -18px 4px; border-radius: 22px 22px 0 0; aspect-ratio: 16 / 10; }
+.meal-photo-page { margin-bottom: 4px; }
+.skeleton {
+  background: linear-gradient(90deg, var(--cream-deep), var(--card), var(--cream-deep));
+  background-size: 200% 100%;
+  animation: sheen 1.1s ease infinite;
+  border-radius: 18px;
+}
+.skeleton.title { height: 46px; width: 62%; }
+.skeleton.line { height: 18px; width: 40%; }
+.skeleton.card { height: 148px; }
+@keyframes sheen {
+  from { background-position: 100% 0; }
+  to { background-position: -100% 0; }
+}
+.toast {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 96px;
+  z-index: 40;
+  margin: 0 auto;
+  max-width: 420px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: var(--radius-pill);
+  padding: 12px 16px;
+  text-align: center;
+  font-weight: 800;
+  box-shadow: var(--shadow-sticker);
+}
+.nav a, .recipe-card, .list-row, .check, .button, .chip, .pill {
+  -webkit-tap-highlight-color: transparent;
+}
+.nav a:active, .recipe-card:active { transform: scale(0.97); }
+.list-row:active { transform: scale(0.985); }
+.check:active { transform: scale(0.88); }
 .deck-body { padding: 16px 18px 14px; display: flex; flex-direction: column; gap: 10px; position: relative; }
 .tag {
   display: inline-flex;
@@ -293,18 +362,6 @@ textarea.field { min-height: 88px; resize: vertical; }
 }
 .login-screen .card { color: var(--ink); }
 .kbd { font-size: 0.88rem; color: var(--muted); font-weight: 700; }
-.veg-peek {
-  position: absolute;
-  right: 8px;
-  top: -18px;
-  width: 58px;
-  height: 58px;
-  transform: rotate(14deg);
-  filter: drop-shadow(2px 3px 0 rgba(42, 24, 16, 0.12));
-  pointer-events: none;
-}
-.recipe-card .veg-peek { top: -8px; right: 6px; }
-.veg-on-page { position: static; display: inline-block; width: 42px; height: 42px; margin-left: 8px; vertical-align: -6px; }
 .confetti {
   pointer-events: none;
   position: fixed;

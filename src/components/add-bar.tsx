@@ -1,12 +1,12 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState } from "react";
 import { addItemAction } from "@/app/actions";
+import { emitList, hushRefresh } from "@/components/list-bus";
+import { tap, toast } from "@/components/toast";
 
 export function AddBar({ placeholder = "Nappies, avocados, toilet paper…" }: { placeholder?: string }) {
   const [value, setValue] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [pending, start] = useTransition();
 
   return (
     <form
@@ -15,16 +15,18 @@ export function AddBar({ placeholder = "Nappies, avocados, toilet paper…" }: {
         event.preventDefault();
         const name = value.trim();
         if (!name) return;
+        const tempId = `tmp-${crypto.randomUUID()}`;
         setValue("");
-        setError(null);
-        start(async () => {
-          try {
-            await addItemAction(name);
-          } catch {
-            setError("That one didn’t stick.");
+        tap();
+        hushRefresh();
+        emitList({ type: "pending", item: { id: tempId, name, quantityLabel: "", detail: "Just added" } });
+        void addItemAction(name)
+          .then((list) => emitList({ type: "settled", tempId, list }))
+          .catch(() => {
+            emitList({ type: "failed", tempId });
             setValue(name);
-          }
-        });
+            toast("That one wandered off the list.");
+          });
       }}
     >
       <label className="sr" htmlFor="quick-add" style={{ position: "absolute", width: 1, height: 1, overflow: "hidden" }}>
@@ -39,10 +41,9 @@ export function AddBar({ placeholder = "Nappies, avocados, toilet paper…" }: {
         autoComplete="off"
         enterKeyHint="done"
       />
-      <button className="button primary" type="submit" disabled={pending || !value.trim()}>
+      <button className="button primary" type="submit" disabled={!value.trim()}>
         Add
       </button>
-      {error ? <p className="small">{error}</p> : null}
     </form>
   );
 }

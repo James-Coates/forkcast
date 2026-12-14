@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DeleteRecipe, FeedbackBar } from "@/components/feedback";
-import { VegPeek } from "@/components/veg-peek";
+import { MealPhoto } from "@/components/meal-photo";
+import { PhotoRefresh } from "@/components/photo-refresh";
 import { RecipeForm } from "@/components/recipe-form";
 import { getSessionActor } from "@/lib/auth/session";
 import { displayName, formatQuantity } from "@/lib/domain/names";
@@ -22,6 +23,8 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
         <Link href="/recipes" className="small">
           ← Recipes
         </Link>
+        <MealPhoto title={recipe.title} imageUrl={recipe.imageUrl} priority className="meal-photo-page" />
+        <PhotoRefresh recipeId={recipe.id} />
         <header>
           <p className="eyebrow">
             {recipe.mealType === "lunch" ? "Lunch" : "Dinner"}
@@ -29,7 +32,6 @@ export default async function RecipePage({ params }: { params: Promise<{ id: str
             {recipe.favourite ? "" : " · new idea"}
           </p>
           <h1>{recipe.title}</h1>
-          {recipe.hiddenVegNotes ? <VegPeek seed={recipe.title} className="veg-on-page" /> : null}
           <p className="muted">{recipe.summary}</p>
           <p className="small muted">
             {[

@@ -50,6 +50,7 @@ function presentRecipe(recipe: Recipe): Recipe {
     servings: recipe.servings ?? null,
     prepMinutes: recipe.prepMinutes ?? null,
     cookMinutes: recipe.cookMinutes ?? null,
+    imageUrl: recipe.imageUrl ?? null,
   };
 }
 

@@ -55,6 +55,9 @@ Copy `.env.example` to `.env`. Every variable:
 | `LLM_API_KEY` | No | Suggestions and drafted recipes. Empty uses the built-in ideas |
 | `LLM_BASE_URL` | No | OpenAI-compatible base. Default `https://api.openai.com/v1`. xAI: `https://api.x.ai/v1` |
 | `LLM_MODEL` | No | Default `gpt-4o-mini`. xAI example: `grok-4-fast` |
+| `IMAGE_API_KEY` | No | Meal photos. Empty uses `LLM_API_KEY`. With neither, meals show a warm plate with the dish name |
+| `IMAGE_BASE_URL` | No | OpenAI-compatible images base. Empty uses `LLM_BASE_URL`. xAI: `https://api.x.ai/v1` |
+| `IMAGE_MODEL` | No | `grok-2-image` on xAI, `gpt-image-1` on OpenAI, unless you set this. A chat `LLM_MODEL` is not sent to the image endpoint |
 | `LOCAL_SESSION_SECRET` | No | Signs the local cookie. Ignored when Supabase is configured |
 | `FORKCAST_TOKEN` | Only for `npm run seed` over HTTP | A household API token |
 | `FORKCAST_URL` | No | Where `npm run seed` posts. Default `http://localhost:3000` |
@@ -67,8 +70,8 @@ Copy `.env.example` to `.env`. Every variable:
 3. Authentication → URL configuration:
    - Site URL: `http://localhost:3000` (and your Vercel URL once you have it)
    - Redirect URLs: `http://localhost:3000/auth/callback` and `https://YOUR-APP.vercel.app/auth/callback`
-4. SQL editor, in order: paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_meal_type.sql`.
-   Fresh projects that already include the meal columns in `0001` can still run `0002`; it only adds what is missing.
+4. SQL editor, in order: paste and run `supabase/migrations/0001_init.sql`, then `supabase/migrations/0002_meal_type.sql`, then `supabase/migrations/0003_recipe_images.sql`.
+   `0002` and `0003` only add what is missing. `0003` adds `recipes.image_url` and, if it is not already there, a public Storage bucket named `recipe-images`. Anyone can read objects in that bucket. Writes go through the service role.
 5. Authentication → Providers: Email, magic link. Disable confirmations you do not want; the app uses the magic link only.
 6. `npm run dev`, open the app, and send yourself a link. The first person names the kitchen. Settings shows the invite code for the other parent.
 7. Recipes → **Load starter recipes**, or `npm run seed` with the service role key in `.env`.
@@ -77,7 +80,21 @@ Row level security lets a signed-in parent read their household. Writes go throu
 
 ## Vercel
 
-Set the three Supabase variables and `NEXT_PUBLIC_SITE_URL` to the deployment origin. Add the same LLM variables if you want live suggestions. The auth redirect URL must include `https://YOUR-APP.vercel.app/auth/callback`.
+Set the three Supabase variables and `NEXT_PUBLIC_SITE_URL` to the deployment origin. Add the same LLM variables if you want live suggestions, and `IMAGE_API_KEY` / `IMAGE_BASE_URL` / `IMAGE_MODEL` if you want generated meal photos. The auth redirect URL must include `https://YOUR-APP.vercel.app/auth/callback`.
+
+Functions are pinned to Frankfurt (`fra1` in `vercel.json`, and `preferredRegion` on the app and API routes) so they sit next to the eu-central-1 database. Middleware checks the session with `getClaims` (local JWT verification when the project uses asymmetric signing keys) instead of a network `getUser` on every tap.
+
+## Meal photos
+
+Photos live in the public Storage bucket `recipe-images`. They are not committed to the repo.
+
+Upload the 17 starter photos to `recipe-images/starter/<id>.webp`, using the `id` in `data/recipes.json`. Loading starter recipes writes
+
+`https://YOUR_PROJECT.supabase.co/storage/v1/object/public/recipe-images/starter/<id>.webp`
+
+onto each matching recipe, including rows that already exist. Run **Load starter recipes** again after the upload.
+
+New recipes, imported recipes without a picture, and ideas saved from the deck ask the image API in the background and store the file at `recipe-images/<household-id>/<recipe-id>.webp`. `POST /api/v1/recipes/{id}/image` regenerates one, or send `{ "imageUrl": "https://…" }` to attach a picture the butler already has. Create accepts the same `imageUrl`. With no image key, or in local file-store mode, the card is a warm gradient with the dish name.
 
 ## Butler token
 

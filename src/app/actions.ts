@@ -4,6 +4,7 @@ import { randomUUID } from "crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
+import { scheduleRecipeImage } from "@/lib/ai/images";
 import { getSessionActor, getAuthIdentity, SESSION_COOKIE, sessionCookieOptions, signSession } from "@/lib/auth/session";
 import { getRepository } from "@/lib/data/get-repository";
 import { createSupabaseServer, isSupabaseConfigured } from "@/lib/supabase/clients";
@@ -17,16 +18,17 @@ import { loadStarterRecipes, parseSeedDocument } from "@/lib/seed/parse";
 import { addListItem, decideStaple, finishWeek, removeListItem, setItemChecked } from "@/lib/services/shopping";
 import type { DeckCard, Idea, Section, Sentiment, StapleMode, Steer } from "@/lib/types";
 
-function refresh() {
-  revalidatePath("/", "layout");
+function refresh(...paths: string[]) {
+  for (const path of paths) revalidatePath(path);
 }
 
 async function getCtx(): Promise<Ctx> {
   const repo = getRepository();
-  const identity = await getAuthIdentity();
-  if (!identity) redirect("/login");
   const actor = await getSessionActor(repo);
-  if (!actor) redirect("/welcome");
+  if (!actor) {
+    const identity = await getAuthIdentity();
+    redirect(identity ? "/welcome" : "/login");
+  }
   return { repo, actor };
 }
 
@@ -78,35 +80,35 @@ export async function signOutAction() {
 export async function addItemAction(name: string) {
   const ctx = await getCtx();
   const list = await addListItem(ctx, { name });
-  refresh();
+  refresh("/", "/list");
   return list;
 }
 
 export async function toggleItemAction(itemId: string, checked: boolean) {
   const ctx = await getCtx();
   const list = await setItemChecked(ctx, itemId, checked);
-  refresh();
+  refresh("/", "/list");
   return list;
 }
 
 export async function removeItemAction(itemId: string) {
   const ctx = await getCtx();
   const list = await removeListItem(ctx, itemId);
-  refresh();
+  refresh("/", "/list");
   return list;
 }
 
 export async function decideStapleAction(name: string, include: boolean) {
   const ctx = await getCtx();
   const list = await decideStaple(ctx, name, include);
-  refresh();
+  refresh("/", "/list");
   return list;
 }
 
 export async function finishShopAction() {
   const ctx = await getCtx();
   const list = await finishWeek(ctx);
-  refresh();
+  refresh("/", "/list", "/plan");
   return list;
 }
 
@@ -114,7 +116,7 @@ export async function removeMealAction(formData: FormData) {
   const ctx = await getCtx();
   const recipeId = String(formData.get("recipeId") ?? "");
   if (recipeId) await removeRecipeFromWeek(ctx, recipeId);
-  refresh();
+  refresh("/", "/plan", "/list");
 }
 
 export async function loadDeckAction(steer: Steer, skipTitles: string[]) {
@@ -136,26 +138,31 @@ function asIdea(card: DeckCard): Idea {
 
 export async function cookCardAction(card: DeckCard) {
   const ctx = await getCtx();
-  const list =
-    card.origin === "saved" && card.recipeId
-      ? await addRecipeToWeek(ctx, card.recipeId)
-      : (await saveIdea(ctx, asIdea(card), true)).list;
-  refresh();
-  return list;
+  if (card.origin === "saved" && card.recipeId) {
+    const list = await addRecipeToWeek(ctx, card.recipeId);
+    refresh("/", "/plan", "/list");
+    return list;
+  }
+  const saved = await saveIdea(ctx, asIdea(card), true);
+  scheduleRecipeImage(ctx, saved.recipe);
+  refresh("/", "/plan", "/list", "/recipes");
+  return saved.list;
 }
 
 export async function saveCardAction(card: DeckCard) {
   const ctx = await getCtx();
   if (card.origin === "saved") return { saved: true };
-  await saveIdea(ctx, asIdea(card), false);
-  refresh();
+  const saved = await saveIdea(ctx, asIdea(card), false);
+  scheduleRecipeImage(ctx, saved.recipe);
+  refresh("/recipes", "/plan");
   return { saved: true };
 }
 
 export async function importStarterAction() {
   const ctx = await getCtx();
   const result = await importSeedRecipes(ctx, loadStarterRecipes());
-  refresh();
+  await attachMissingImages(ctx);
+  refresh("/recipes");
   return result;
 }
 
@@ -163,7 +170,8 @@ export async function importRecipesAction(raw: unknown) {
   const ctx = await getCtx();
   try {
     const result = await importSeedRecipes(ctx, parseSeedDocument(raw));
-    refresh();
+    await attachMissingImages(ctx);
+    refresh("/recipes");
     return result;
   } catch (error) {
     if (error instanceof ServiceError) return { created: 0, updated: 0, error: error.message };
@@ -174,35 +182,45 @@ export async function importRecipesAction(raw: unknown) {
 export async function createRecipeAction(input: RecipeInput) {
   const ctx = await getCtx();
   const recipe = await createRecipe(ctx, input);
-  refresh();
+  scheduleRecipeImage(ctx, recipe);
+  refresh("/recipes");
   return recipe;
 }
 
 export async function updateRecipeAction(recipeId: string, input: RecipeInput) {
   const ctx = await getCtx();
   const recipe = await updateRecipe(ctx, recipeId, input);
-  refresh();
+  scheduleRecipeImage(ctx, recipe);
+  refresh("/recipes", `/recipes/${recipeId}`);
   return recipe;
+}
+
+export async function regenerateImageAction(recipeId: string) {
+  const ctx = await getCtx();
+  const recipe = await ctx.repo.getRecipe(ctx.actor.householdId, recipeId);
+  if (!recipe) return { pending: false };
+  const pending = scheduleRecipeImage(ctx, recipe, { force: true });
+  return { pending };
 }
 
 export async function deleteRecipeAction(recipeId: string) {
   const ctx = await getCtx();
   await deleteRecipe(ctx, recipeId);
-  refresh();
+  refresh("/recipes", "/plan", "/list");
   redirect("/recipes");
 }
 
 export async function feedbackAction(recipeId: string, sentiment: Sentiment) {
   const ctx = await getCtx();
   const row = await addRecipeFeedback(ctx, recipeId, { sentiment });
-  refresh();
+  refresh(`/recipes/${recipeId}`, "/recipes");
   return row;
 }
 
 export async function renameKitchenAction(name: string) {
   const ctx = await getCtx();
   const household = await renameHousehold(ctx, name);
-  refresh();
+  refresh("/", "/settings");
   return household;
 }
 
@@ -211,19 +229,24 @@ export async function saveStaplesAction(
 ) {
   const ctx = await getCtx();
   const saved = await replaceStaples(ctx, staples);
-  refresh();
+  refresh("/list", "/settings");
   return saved;
 }
 
 export async function createTokenAction(name: string) {
   const ctx = await getCtx();
   const minted = await createBotToken(ctx, name);
-  refresh();
+  refresh("/settings");
   return minted;
 }
 
 export async function revokeTokenAction(tokenId: string) {
   const ctx = await getCtx();
   await revokeBotToken(ctx, tokenId);
-  refresh();
+  refresh("/settings");
+}
+
+async function attachMissingImages(ctx: Ctx) {
+  const recipes = await ctx.repo.listRecipes(ctx.actor.householdId);
+  for (const recipe of recipes) scheduleRecipeImage(ctx, recipe);
 }

@@ -6,6 +6,7 @@ export type SavedRecipe = Pick<
   "id" | "title" | "summary" | "tags" | "isBatchCook" | "hiddenVegNotes" | "mealType" | "favourite"
 > & {
   feedback: Sentiment | null;
+  imageUrl?: string | null;
 };
 
 const CHICKEN = /\b(chicken|nugget)\b/i;
@@ -57,6 +58,7 @@ function cardFromSaved(recipe: SavedRecipe): DeckCard {
     freshness: recipe.favourite === false ? "new" : "saved",
     feedback: recipe.feedback,
     mealType: recipe.mealType === "lunch" ? "lunch" : "dinner",
+    imageUrl: recipe.imageUrl ?? null,
   };
 }
 
@@ -72,6 +74,7 @@ function cardFromIdea(idea: Idea): DeckCard {
     freshness: idea.freshness,
     feedback: null,
     mealType: idea.mealType === "lunch" ? "lunch" : "dinner",
+    imageUrl: null,
   };
 }
 

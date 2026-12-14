@@ -197,7 +197,6 @@ export async function setItemChecked(ctx: Ctx, itemId: string, checked: boolean)
     checkedAt: checked ? new Date().toISOString() : null,
     checkedByLabel: checked ? ctx.actor.label : null,
   });
-  await rebuildWeek(ctx, item.weekId);
   return getList(ctx);
 }
 

@@ -5,7 +5,7 @@ import { canonicalName } from "@/lib/domain/names";
 import { MemoryRepository } from "@/lib/data/memory-repository";
 import { addRecipeToWeek } from "@/lib/services/planning";
 import { importSeedRecipes } from "@/lib/seed/import";
-import { loadStarterRecipes, parseSeedDocument } from "@/lib/seed/parse";
+import { loadStarterRecipes, parseSeedDocument, starterImageUrl } from "@/lib/seed/parse";
 import type { Actor } from "@/lib/types";
 
 const householdId = "house-seed";
@@ -36,6 +36,8 @@ describe("starter recipes", () => {
     expect(tuna?.ingredients.find((item) => canonicalName(item.name) === "tuna")).toMatchObject({ quantity: 4, unit: "tin" });
     expect(tuna?.hiddenVegNotes).toContain("Celery");
     expect(tuna?.servings).toBe(8);
+    expect(tuna?.imageUrl).toBeFalsy();
+    expect(starterImageUrl("bulk-tuna-salad-pitta-filling", undefined)).toBeNull();
   });
 
   it("accepts a wrapped recipes array and snake_case fields", () => {
@@ -63,6 +65,8 @@ describe("starter recipes", () => {
     expect(again).toEqual({ created: 0, updated: 17 });
     const saved = await ctx.repo.listRecipes(householdId);
     expect(saved).toHaveLength(17);
+    const tunaRecipe = saved.find((recipe) => recipe.mealType === "lunch" && recipe.isBatchCook);
+    expect(tunaRecipe?.imageUrl).toBeNull();
 
     const list = await addRecipeToWeek(ctx, saved.find((recipe) => recipe.mealType === "lunch" && recipe.isBatchCook)!.id);
     expect(list.meals).toEqual([
@@ -73,6 +77,26 @@ describe("starter recipes", () => {
     expect(tuna?.unit).toBe("tin");
     const mince = list.items.find((item) => canonicalName(item.name) === "beef mince");
     expect(mince).toBeUndefined();
+  });
+
+  it("stores the public starter photo and writes it again on a later load", async () => {
+    const previous = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    process.env.NEXT_PUBLIC_SUPABASE_URL = "https://kitchen.supabase.co/";
+    try {
+      const expected = "https://kitchen.supabase.co/storage/v1/object/public/recipe-images/starter/bulk-tuna-salad-pitta-filling.webp";
+      const { ctx } = await kitchen();
+      await importSeedRecipes(ctx, loadStarterRecipes());
+      const saved = await ctx.repo.listRecipes(householdId);
+      const tuna = saved.find((recipe) => recipe.mealType === "lunch" && recipe.isBatchCook);
+      expect(tuna?.imageUrl).toBe(expected);
+      await ctx.repo.updateRecipe(householdId, tuna!.id, { imageUrl: null });
+      await importSeedRecipes(ctx, loadStarterRecipes());
+      const refilled = await ctx.repo.listRecipes(householdId);
+      expect(refilled.find((recipe) => recipe.id === tuna!.id)?.imageUrl).toBe(expected);
+    } finally {
+      if (previous === undefined) delete process.env.NEXT_PUBLIC_SUPABASE_URL;
+      else process.env.NEXT_PUBLIC_SUPABASE_URL = previous;
+    }
   });
 
   it("keeps the readable copy next to the JSON", () => {

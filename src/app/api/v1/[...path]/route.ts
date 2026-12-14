@@ -1,5 +1,7 @@
 import { dispatch } from "@/lib/api/router";
 
+export const preferredRegion = "fra1";
+
 type RouteContext = { params: Promise<{ path: string[] }> };
 
 async function handle(request: Request, context: RouteContext) {

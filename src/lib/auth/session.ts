@@ -1,6 +1,7 @@
 import "server-only";
 import { createHmac, timingSafeEqual } from "crypto";
 import { cookies } from "next/headers";
+import { cache } from "react";
 import type { Repository } from "@/lib/data/repository";
 import { isSupabaseConfigured, createSupabaseServer } from "@/lib/supabase/clients";
 import type { Actor } from "@/lib/types";
@@ -34,17 +35,22 @@ export function readSessionToken(token: string | undefined): { userId: string } 
   }
 }
 
-export async function getAuthIdentity(): Promise<{ userId: string } | null> {
+export const getAuthIdentity = cache(async (): Promise<{ userId: string } | null> => {
   if (isSupabaseConfigured()) {
     const supabase = await createSupabaseServer();
-    const { data } = await supabase.auth.getUser();
-    return data.user ? { userId: data.user.id } : null;
+    try {
+      const { data, error } = await supabase.auth.getClaims();
+      const userId = !error && data?.claims?.sub ? data.claims.sub : null;
+      return userId ? { userId } : null;
+    } catch {
+      return null;
+    }
   }
   const jar = await cookies();
   return readSessionToken(jar.get(SESSION_COOKIE)?.value);
-}
+});
 
-export async function getSessionActor(repo: Repository): Promise<Actor | null> {
+export const getSessionActor = cache(async (repo: Repository): Promise<Actor | null> => {
   const identity = await getAuthIdentity();
   if (!identity) return null;
   const profile = await repo.getProfile(identity.userId);
@@ -56,7 +62,7 @@ export async function getSessionActor(repo: Repository): Promise<Actor | null> {
     userId: profile.id,
     tokenId: null,
   };
-}
+});
 
 export function sessionCookieOptions() {
   return {

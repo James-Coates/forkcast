@@ -80,6 +80,7 @@ export type Recipe = {
   servings: number | null;
   prepMinutes: number | null;
   cookMinutes: number | null;
+  imageUrl: string | null;
   tags: string[];
   source: "manual" | "suggestion";
   createdByLabel: string;
@@ -199,6 +200,7 @@ export type DeckCard = {
   freshness: "classic" | "new" | "saved";
   feedback: Sentiment | null;
   mealType: MealType;
+  imageUrl?: string | null;
 };
 
 export type Steer = {

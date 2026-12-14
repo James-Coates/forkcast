@@ -9,6 +9,12 @@ function isPublic(pathname: string) {
   return /\.[a-z0-9]+$/i.test(pathname);
 }
 
+function redirectTo(request: NextRequest, pathname: string) {
+  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || request.nextUrl.host;
+  const proto = (request.headers.get("x-forwarded-proto") || request.nextUrl.protocol || "http").replace(/:$/, "");
+  return NextResponse.redirect(new URL(pathname, `${proto}://${host}`));
+}
+
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   if (isPublic(pathname)) return NextResponse.next();
@@ -31,19 +37,25 @@ export async function middleware(request: NextRequest) {
         },
       },
     });
-    const { data } = await supabase.auth.getUser();
-    if (!data.user && pathname !== "/login") {
-      return NextResponse.redirect(new URL("/login", request.url));
+    let userId: string | undefined;
+    try {
+      const { data } = await supabase.auth.getClaims();
+      userId = data?.claims?.sub;
+    } catch {
+      userId = undefined;
     }
-    if (data.user && pathname === "/login") {
-      return NextResponse.redirect(new URL("/", request.url));
+    if (!userId && pathname !== "/login") {
+      return redirectTo(request, "/login");
+    }
+    if (userId && pathname === "/login") {
+      return redirectTo(request, "/");
     }
     return response;
   }
 
   const hasSession = Boolean(request.cookies.get("forkcast_session")?.value);
-  if (!hasSession && pathname !== "/login") return NextResponse.redirect(new URL("/login", request.url));
-  if (hasSession && pathname === "/login") return NextResponse.redirect(new URL("/", request.url));
+  if (!hasSession && pathname !== "/login") return redirectTo(request, "/login");
+  if (hasSession && pathname === "/login") return redirectTo(request, "/");
   return NextResponse.next();
 }
 

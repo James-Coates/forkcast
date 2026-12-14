@@ -1,4 +1,6 @@
 import type { Metadata, Viewport } from "next";
+
+export const preferredRegion = "fra1";
 import { Fraunces, Nunito } from "next/font/google";
 import { tokenCss } from "@/design/tokens";
 import "./globals.css";

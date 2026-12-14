@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, useTransition } from "react";
 import { animate, motion, useMotionValue, useTransform } from "framer-motion";
 import { cookCardAction, loadDeckAction, saveCardAction } from "@/app/actions";
 import { Confetti } from "@/components/confetti";
-import { VegPeek } from "@/components/veg-peek";
-import { cardFills, motion as springs } from "@/design/tokens";
+import { MealPhoto } from "@/components/meal-photo";
+import { tap, toast } from "@/components/toast";
+import { motion as springs } from "@/design/tokens";
 import type { DeckCard, Steer } from "@/lib/types";
 
 type Meal = { recipeId: string; title: string; isBatchCook: boolean; mealType?: "dinner" | "lunch" };
@@ -41,22 +42,38 @@ export function SwipeDeck({ initialCards, initialMeals }: { initialCards: DeckCa
   }, [meals]);
 
   function toggle(key: keyof Steer) {
+    const previous = steer;
     const next = { ...steer, [key]: !steer[key] };
     setSteer(next);
+    tap();
     start(async () => {
-      const deck = await loadDeckAction(next, skipped);
-      setCards(deck.cards);
+      try {
+        const deck = await loadDeckAction(next, skipped);
+        setCards(deck.cards);
+      } catch {
+        setSteer(previous);
+        toast("The ideas stayed put. Try that again.");
+      }
     });
   }
 
   async function commit(card: DeckCard, action: "skip" | "save" | "cook") {
     setError(null);
+    tap();
     if (action === "skip") {
       setSkipped((current) => [...current, card.title]);
       setCards((current) => current.slice(1));
       return;
     }
+    const pendingId = card.recipeId ?? `pending-${card.key}`;
     setCards((current) => current.slice(1));
+    if (action === "cook") {
+      setMeals((current) =>
+        current.some((meal) => meal.recipeId === pendingId)
+          ? current
+          : [...current, { recipeId: pendingId, title: card.title, isBatchCook: card.isBatchCook, mealType: card.mealType }],
+      );
+    }
     try {
       if (action === "save") {
         await saveCardAction(card);
@@ -75,8 +92,10 @@ export function SwipeDeck({ initialCards, initialMeals }: { initialCards: DeckCa
         }
       }
     } catch {
-      setCards((current) => [card, ...current]);
+      setCards((current) => [card, ...current.filter((row) => row.key !== card.key)]);
+      if (action === "cook") setMeals((current) => current.filter((meal) => meal.recipeId !== pendingId));
       setError("That one slipped. Give it another go.");
+      toast("That one slipped. Give it another go.");
     }
   }
 
@@ -113,7 +132,7 @@ export function SwipeDeck({ initialCards, initialMeals }: { initialCards: DeckCa
         {cards[2] ? <BackCard index={2} card={cards[2]} /> : null}
         {cards[1] ? <BackCard index={1} card={cards[1]} /> : null}
         {top ? (
-          <Card key={top.key} card={top} disabled={pending} onAction={(action) => void commit(top, action)} />
+          <Card key={top.key} card={top} disabled={false} onAction={(action) => void commit(top, action)} />
         ) : (
           <div className="card stack" style={{ position: "absolute", inset: 0 }}>
             <h2>That’s the pass.</h2>
@@ -215,7 +234,6 @@ function Card({ card, onAction, disabled }: { card: DeckCard; onAction: (action:
         Keep it
       </motion.div>
       <div className="deck-body">
-        {card.hiddenVeg ? <VegPeek seed={card.title} /> : null}
         <h2>{card.title}</h2>
         <p>{card.blurb}</p>
         {card.hiddenVeg ? <p className="note sage">{card.hiddenVeg}</p> : null}
@@ -241,20 +259,15 @@ function Card({ card, onAction, disabled }: { card: DeckCard; onAction: (action:
 }
 
 function Art({ card }: { card: DeckCard }) {
-  const fill = cardFills[Math.abs(hash(card.title)) % cardFills.length];
   const label = card.origin === "saved" ? "From your kitchen" : card.freshness === "new" ? "New idea" : "You already like this";
   return (
-    <div className="deck-art" style={{ background: `linear-gradient(145deg, ${fill.from}, ${fill.to})`, color: fill.ink }}>
-      <div className="split">
+    <div className="deck-art">
+      <MealPhoto title={card.title} imageUrl={card.imageUrl} priority />
+      <div className="deck-art-tags">
         <span className="tag">{label}</span>
         {card.mealType === "lunch" ? <span className="tag">Lunch</span> : null}
         {card.isBatchCook ? <span className="tag">Batch</span> : null}
       </div>
-      <strong style={{ fontFamily: "var(--font-display), Georgia, serif", fontSize: "1.7rem", lineHeight: 1 }}>{card.title}</strong>
     </div>
   );
-}
-
-function hash(value: string) {
-  return [...value].reduce((sum, char) => sum + char.charCodeAt(0), 0);
 }

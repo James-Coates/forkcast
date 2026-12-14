@@ -3,6 +3,7 @@
 import { useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 import { createRecipeAction, updateRecipeAction } from "@/app/actions";
+import { tap, toast } from "@/components/toast";
 import { SECTIONS, type Ingredient, type MealType, type Recipe, type Section } from "@/lib/types";
 
 type Draft = {
@@ -35,14 +36,16 @@ export function RecipeForm({ recipe }: { recipe?: Recipe }) {
 
   function save() {
     setError(null);
+    tap();
+    const input = {
+      ...draft,
+      tags: draft.tags,
+      ingredients: draft.ingredients.filter((ingredient) => ingredient.name.trim()),
+      steps: draft.steps.filter((step) => step.trim()),
+    };
+    if (recipe) toast("Saved.");
     start(async () => {
       try {
-        const input = {
-          ...draft,
-          tags: draft.tags,
-          ingredients: draft.ingredients.filter((ingredient) => ingredient.name.trim()),
-          steps: draft.steps.filter((step) => step.trim()),
-        };
         if (recipe) {
           await updateRecipeAction(recipe.id, input);
           router.refresh();
@@ -51,7 +54,8 @@ export function RecipeForm({ recipe }: { recipe?: Recipe }) {
           router.push(`/recipes/${created.id}`);
         }
       } catch {
-        setError("Save didn’t go through.");
+        setError("The recipe stayed on the counter.");
+        toast("The recipe stayed on the counter.");
       }
     });
   }

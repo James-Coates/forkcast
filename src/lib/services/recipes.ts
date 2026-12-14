@@ -22,6 +22,7 @@ export type RecipeInput = {
   servings?: number | null;
   prepMinutes?: number | null;
   cookMinutes?: number | null;
+  imageUrl?: string | null;
 };
 
 function cleanIngredients(ingredients: Ingredient[]): Ingredient[] {
@@ -56,6 +57,13 @@ function mealTypeOf(value: MealType | undefined): MealType {
   return value === "lunch" ? "lunch" : "dinner";
 }
 
+export function cleanImageUrl(value: string | null | undefined): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (/^https:\/\/.+/i.test(trimmed)) return trimmed.slice(0, 500);
+  return null;
+}
+
 function cleanSteps(steps: string[]) {
   return steps.map((step) => step.trim()).filter(Boolean);
 }
@@ -78,6 +86,7 @@ export function recipeFromDraft(ctx: Ctx, draft: RecipeDraft, source: Recipe["so
     servings: null,
     prepMinutes: null,
     cookMinutes: null,
+    imageUrl: null,
     tags: draft.tags.map((tag) => tag.trim()).filter(Boolean).slice(0, 8),
     source,
     createdByLabel: ctx.actor.label,
@@ -135,6 +144,7 @@ export async function createRecipe(ctx: Ctx, input: RecipeInput) {
     servings: cleanCount(input.servings),
     prepMinutes: cleanCount(input.prepMinutes),
     cookMinutes: cleanCount(input.cookMinutes),
+    imageUrl: cleanImageUrl(input.imageUrl),
     tags: (input.tags ?? []).map((tag) => tag.trim()).filter(Boolean).slice(0, 12),
     source: input.source ?? "manual",
     createdByLabel: ctx.actor.label,
@@ -163,6 +173,7 @@ export async function updateRecipe(ctx: Ctx, recipeId: string, input: Partial<Re
     servings: input.servings === undefined ? existing.servings ?? null : cleanCount(input.servings),
     prepMinutes: input.prepMinutes === undefined ? existing.prepMinutes ?? null : cleanCount(input.prepMinutes),
     cookMinutes: input.cookMinutes === undefined ? existing.cookMinutes ?? null : cleanCount(input.cookMinutes),
+    imageUrl: input.imageUrl === undefined ? existing.imageUrl ?? null : cleanImageUrl(input.imageUrl),
     tags: input.tags ? input.tags.map((tag) => tag.trim()).filter(Boolean).slice(0, 12) : existing.tags,
   });
   await refreshIfPlanned(ctx, recipeId);

@@ -240,6 +240,32 @@ paths:
       responses:
         "200":
           description: OK
+  /recipes/{id}/image:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Attach or regenerate a meal photo
+      description: |
+        Send `{ "imageUrl": "https://…" }` to store a picture the caller already has.
+        An empty body asks Forkcast to generate one in the background. The response
+        `{ "pending": true }` means the photo will appear on the recipe when it is ready.
+        Without an image API key, `pending` is false and the app keeps the warm plate placeholder.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                imageUrl:
+                  type: string
+      responses:
+        "200":
+          description: Updated recipe, or a pending generation
   /recipes/{id}/feedback:
     parameters:
       - name: id
@@ -479,6 +505,10 @@ components:
         cookMinutes:
           type: integer
           nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+          description: Public photo URL. Starter recipes use the recipe-images bucket at starter/<id>.webp. Omit it and Forkcast generates one in the background when Supabase and an image key are set.
     SeedRecipe:
       allOf:
         - $ref: "#/components/schemas/RecipeInput"
