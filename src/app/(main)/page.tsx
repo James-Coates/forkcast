@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Settings } from "lucide-react";
 import { AddBar } from "@/components/add-bar";
 import { HomeListPreview } from "@/components/home-list";
+import { InstallPrompt } from "@/components/install-app";
 import { LiveList } from "@/components/live-list";
 import { removeMealAction } from "@/app/actions";
 import { getSessionActor } from "@/lib/auth/session";
@@ -43,6 +44,7 @@ export default async function HomePage() {
           <Settings size={20} />
         </Link>
       </header>
+      <InstallPrompt />
       <section className="card hero">
         <div>
           <p className="eyebrow" style={{ color: "rgba(58,32,24,0.7)" }}>

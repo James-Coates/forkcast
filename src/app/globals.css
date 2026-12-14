@@ -273,6 +273,29 @@ textarea.field { min-height: 88px; resize: vertical; }
   from { background-position: 100% 0; }
   to { background-position: -100% 0; }
 }
+.install-card { display: flex; gap: 14px; align-items: flex-start; }
+.install-card img { width: 56px; height: 56px; border-radius: 16px; flex: none; }
+.install-card h2 { margin: 0; font-size: 1.45rem; }
+.install-card p svg { vertical-align: -3px; margin-right: 4px; }
+.update-banner {
+  position: fixed;
+  top: 12px;
+  left: 16px;
+  right: 16px;
+  z-index: 50;
+  margin: 0 auto;
+  max-width: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--ink);
+  color: var(--cream);
+  border-radius: var(--radius-pill);
+  padding: 10px 10px 10px 16px;
+  box-shadow: var(--shadow-sticker);
+}
+.update-banner p { margin: 0; font-weight: 800; }
 .toast {
   position: fixed;
   left: 16px;

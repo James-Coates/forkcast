@@ -2,6 +2,7 @@
 
 import { useState, useTransition } from "react";
 import { createTokenAction, renameKitchenAction, revokeTokenAction, saveStaplesAction, signOutAction } from "@/app/actions";
+import { InstallSettings } from "@/components/install-app";
 import { SECTIONS, type Household, type Profile, type Section, type Staple, type StapleMode } from "@/lib/types";
 
 type TokenRow = { id: string; name: string; prefix: string; revokedAt: string | null; lastUsedAt: string | null };
@@ -28,6 +29,7 @@ export function SettingsPanel({
 
   return (
     <div className="stack">
+      <InstallSettings />
       <section className="card stack">
         <span className="section-label">Kitchen</span>
         <input className="field" value={name} onChange={(event) => setName(event.target.value)} aria-label="Kitchen name" />

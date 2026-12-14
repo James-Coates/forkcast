@@ -53,7 +53,6 @@ function NavLink({
 export function ServiceWorker() {
   const router = useRouter();
   useEffect(() => {
-    if ("serviceWorker" in navigator) void navigator.serviceWorker.register("/sw.js").catch(() => undefined);
     for (const href of ["/", "/list", "/plan", "/recipes", "/settings"]) router.prefetch(href);
   }, [router]);
   return null;

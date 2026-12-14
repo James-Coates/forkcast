@@ -84,6 +84,10 @@ Set the three Supabase variables and `NEXT_PUBLIC_SITE_URL` to the deployment or
 
 Functions are pinned to Frankfurt (`fra1` in `vercel.json`, and `preferredRegion` on the app and API routes) so they sit next to the eu-central-1 database. Middleware checks the session with `getClaims` (local JWT verification when the project uses asymmetric signing keys) instead of a network `getUser` on every tap.
 
+## Install the app
+
+Forkcast is a standalone PWA. Chrome and Edge get an install card on the home screen, and Settings always has **Install app**. iPhone shows “Tap Share, then Add to Home Screen”. Dismissing the card hides it for two weeks. The service worker caches the shell and static files, and shows `offline.html` when the network is gone. It does not cache `/api`, `/auth`, or anything on another host, so the shopping list is never a stale copy. A new deploy activates the next service worker and offers a refresh.
+
 ## Meal photos
 
 Photos live in the public Storage bucket `recipe-images`. They are not committed to the repo.
