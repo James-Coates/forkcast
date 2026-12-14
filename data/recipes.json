@@ -1,0 +1,2168 @@
+[
+  {
+    "id": "hidden-veg-cottage-pie",
+    "title": "Hidden-Veg Cottage Pie",
+    "description": "Comfort food with a secret garden under the mash.",
+    "favourite": true,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 8,
+    "prepMinutes": 25,
+    "cookMinutes": 60,
+    "tags": [
+      "mince",
+      "beef",
+      "batch",
+      "comfort",
+      "freezer-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated finely into the mince, where it melts and sweetens the gravy"
+      },
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated, squeezed dry and cooked down until it disappears"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "finely diced and softened so it blends into the sauce"
+      },
+      {
+        "vegetable": "celery",
+        "howHidden": "finely diced and softened with the onion"
+      },
+      {
+        "vegetable": "spinach",
+        "howHidden": "wilted in and stirred through the mince"
+      },
+      {
+        "vegetable": "parsnip",
+        "howHidden": "boiled with the potatoes and mashed into the topping"
+      },
+      {
+        "vegetable": "butternut squash",
+        "howHidden": "boiled with the potatoes and mashed in for a sunny orange top"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "beef mince",
+        "quantity": 1000,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "celery",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "courgette",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "baby spinach",
+        "quantity": 100,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "potato",
+        "quantity": 1200,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "parsnip",
+        "quantity": 300,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "butternut squash",
+        "quantity": 300,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "milk",
+        "quantity": 100,
+        "unit": "ml",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "cheddar",
+        "quantity": 100,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "tomato purée",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "beef stock cube",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "Worcestershire sauce",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "dried mixed herbs",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Peel and chop the potatoes, parsnips and butternut into even chunks; boil in salted water for 20 minutes until tender.",
+      "Meanwhile, finely dice the onion and celery, grate the carrots and courgettes (squeeze the courgette dry), and finely chop the garlic.",
+      "Heat the oil in a large pan, soften the onion, celery and carrot for 8 minutes, then add the courgette and garlic for 3 more.",
+      "Turn up the heat, add the mince and brown it well, breaking it up.",
+      "Stir in the tomato purée, crumble in the stock cubes, add the Worcestershire sauce, herbs, 400ml water, salt and pepper. Simmer for 20 minutes.",
+      "Stir in the spinach until wilted.",
+      "Drain the potatoes, parsnips and butternut, mash with the butter and milk, and season.",
+      "Divide the mince between two baking dishes (or one large and one freezer tray), top with mash, scatter over the grated cheddar and bake at 200°C for 25 minutes until golden.",
+      "Cool completely, then refrigerate one and freeze the other for up to 3 months."
+    ]
+  },
+  {
+    "id": "hidden-veg-lasagne",
+    "title": "Hidden-Veg Lasagne",
+    "description": "Layers of pasta, cheese and vegetables nobody will ever find.",
+    "favourite": true,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 8,
+    "prepMinutes": 30,
+    "cookMinutes": 70,
+    "tags": [
+      "mince",
+      "beef",
+      "pasta",
+      "batch",
+      "comfort",
+      "freezer-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated into the ragù and simmered until soft"
+      },
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated and cooked down into the ragù"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "finely diced into the ragù base"
+      },
+      {
+        "vegetable": "celery",
+        "howHidden": "finely diced into the ragù base"
+      },
+      {
+        "vegetable": "red pepper",
+        "howHidden": "blitzed into the passata"
+      },
+      {
+        "vegetable": "spinach",
+        "howHidden": "blitzed into the white sauce, turning it faintly green but tasty"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "beef mince",
+        "quantity": 800,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "celery",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "courgette",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red pepper",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "baby spinach",
+        "quantity": 100,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "lasagne sheets",
+        "quantity": 500,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "passata",
+        "quantity": 700,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "chopped tomatoes",
+        "quantity": 400,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "beef stock cube",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "butter",
+        "quantity": 60,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "plain flour",
+        "quantity": 60,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "milk",
+        "quantity": 900,
+        "unit": "ml",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "nutmeg",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "mozzarella",
+        "quantity": 250,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 60,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Finely dice the onion and celery, grate the carrot and courgette, and chop the garlic.",
+      "Soften the onion, celery and carrot in the oil for 8 minutes, add the courgette and garlic for 3 minutes, then brown the mince.",
+      "Blitz the passata with the red pepper until smooth. Add it to the pan with the chopped tomatoes, crumbled stock cube, oregano, salt and pepper. Simmer for 25 minutes.",
+      "Melt the butter in a saucepan, stir in the flour and cook for 1 minute. Gradually whisk in the milk and simmer until thick; season with nutmeg, salt and pepper.",
+      "Wilt the spinach, squeeze dry and blitz it into the white sauce.",
+      "Layer ragù, lasagne sheets and white sauce in two baking dishes, finishing with white sauce, mozzarella and parmesan.",
+      "Bake at 190°C for 35–40 minutes until bubbling and golden. Rest 10 minutes before serving.",
+      "Cool, then refrigerate one dish and freeze the other for up to 3 months."
+    ]
+  },
+  {
+    "id": "tuscan-chicken",
+    "title": "Tuscan Chicken",
+    "description": "Creamy sun-dried tomato and spinach chicken that tastes like a holiday.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 20,
+    "tags": [
+      "chicken",
+      "quick",
+      "creamy",
+      "one-pan"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "spinach",
+        "howHidden": "wilted into the creamy sauce"
+      },
+      {
+        "vegetable": "sun-dried tomato",
+        "howHidden": "sliced thinly and stirred through the sauce"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "finely diced and softened into the sauce"
+      },
+      {
+        "vegetable": "garlic clove",
+        "howHidden": "cooked into the sauce"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken breast",
+        "quantity": 600,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "baby spinach",
+        "quantity": 120,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "sun-dried tomato",
+        "quantity": 80,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "double cream",
+        "quantity": 200,
+        "unit": "ml",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "chicken stock cube",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 40,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "paprika",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "rice",
+        "quantity": 300,
+        "unit": "g",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Slice the chicken breasts into strips or flatten them slightly; season with paprika, salt and pepper.",
+      "Sear the chicken in the oil for 3–4 minutes a side until golden and cooked through. Remove and set aside.",
+      "In the same pan, soften the finely diced onion for 5 minutes, then add the chopped garlic and sliced sun-dried tomatoes for 1 minute.",
+      "Pour in the cream and 150ml stock made from the cube, add the oregano and simmer for 3 minutes.",
+      "Stir in the spinach until wilted, then the parmesan.",
+      "Return the chicken to the pan and spoon over the sauce.",
+      "Serve with rice or pasta."
+    ]
+  },
+  {
+    "id": "crispy-chicken-sweet-potato-fries",
+    "title": "Crispy Chicken with Sweet Potato Fries",
+    "description": "Crunchy chicken, orange fries, and zero vegetables in sight. Allegedly.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 30,
+    "tags": [
+      "chicken",
+      "oven",
+      "kid-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "sweet potato",
+        "howHidden": "cut into fries; the orange colour reads as 'fun chips' to kids"
+      },
+      {
+        "vegetable": "parmesan",
+        "howHidden": "mixed into the crumb with breadcrumbs for savoury crispiness"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated finely into a quick ketchup-style dipping sauce"
+      },
+      {
+        "vegetable": "red pepper",
+        "howHidden": "roasted and blended into the dipping sauce"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken breast",
+        "quantity": 600,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "sweet potato",
+        "quantity": 800,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "egg",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "plain flour",
+        "quantity": 50,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 100,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 40,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "paprika",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "garlic powder",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "carrot",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red pepper",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "tomato ketchup",
+        "quantity": 4,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 220°C. Cut the sweet potatoes into fries, toss with 2 tbsp oil and salt, and roast for 25–30 minutes, turning halfway.",
+      "For the dip, roast the red pepper alongside, then simmer it with the grated carrot and 3 tbsp water for 8 minutes. Blend with the ketchup until smooth.",
+      "Slice each chicken breast into 3–4 strips and flatten slightly.",
+      "Set up three bowls: flour, beaten egg, and breadcrumbs mixed with parmesan, paprika, garlic powder, salt and pepper.",
+      "Coat each strip in flour, then egg, then the crumb mixture, pressing firmly.",
+      "Lay on a lined tray, drizzle with the remaining oil and bake for 18–20 minutes, turning once, until golden and cooked through (74°C inside).",
+      "Serve with the sweet potato fries and the veggie dip."
+    ]
+  },
+  {
+    "id": "crispy-baked-fish-fingers",
+    "title": "Crispy Baked Fish Fingers",
+    "description": "Homemade fish fingers with a crunchy coat and a sneaky pea-and-potato mash.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 25,
+    "tags": [
+      "fish",
+      "oven",
+      "kid-friendly",
+      "quick"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "pea",
+        "howHidden": "blitzed into the mash for a pale green, sweet side"
+      },
+      {
+        "vegetable": "potato",
+        "howHidden": "the base of the mash"
+      },
+      {
+        "vegetable": "lemon",
+        "howHidden": "a little zest in the crumb adds brightness without tasting 'fishy'"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "white fish fillet",
+        "quantity": 600,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "plain flour",
+        "quantity": 40,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "egg",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 120,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "potato",
+        "quantity": 700,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "frozen peas",
+        "quantity": 150,
+        "unit": "g",
+        "section": "frozen"
+      },
+      {
+        "name": "butter",
+        "quantity": 30,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "milk",
+        "quantity": 60,
+        "unit": "ml",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 220°C. Peel and chop the potatoes and boil for 15 minutes; add the peas for the last 4 minutes.",
+      "Cut the fish into finger-sized strips and pat dry.",
+      "Mix the breadcrumbs with the lemon zest, salt, pepper and 1 tbsp oil.",
+      "Coat the fish in flour, then beaten egg, then the crumb mixture.",
+      "Lay on a lined tray, drizzle with the remaining oil and bake for 12–15 minutes, turning once, until golden and the fish flakes.",
+      "Drain the potatoes and peas, mash with butter and milk, and season.",
+      "Serve the fish fingers with the pea mash and lemon wedges."
+    ]
+  },
+  {
+    "id": "tomato-chickpea-spinach-salad",
+    "title": "Tomato, Chickpea & Spinach Salad",
+    "description": "Mum's favourite: fresh, fast, and somehow eaten without complaint.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "lunch",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "tags": [
+      "vegetarian",
+      "salad",
+      "quick",
+      "no-cook",
+      "lunch"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "spinach",
+        "howHidden": "the leafy base, tossed so it sits under the tomatoes"
+      },
+      {
+        "vegetable": "chickpea",
+        "howHidden": "a protein-packed filler kids often like for its soft texture"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "baby spinach",
+        "quantity": 150,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "chickpea",
+        "quantity": 400,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "cherry tomato",
+        "quantity": 300,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "cucumber",
+        "quantity": 0.5,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red onion",
+        "quantity": 0.25,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "feta",
+        "quantity": 100,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "pitta bread",
+        "quantity": 4,
+        "unit": "piece",
+        "section": "bakery"
+      }
+    ],
+    "steps": [
+      "Drain and rinse the chickpeas.",
+      "Halve the cherry tomatoes, dice the cucumber and finely slice the red onion.",
+      "Whisk the olive oil with the juice of the lemon, salt and pepper.",
+      "Toss the spinach with the dressing, then top with chickpeas, tomatoes, cucumber and onion.",
+      "Crumble over the feta and serve with warm pitta."
+    ]
+  },
+  {
+    "id": "hidden-veg-chicken-fajitas",
+    "title": "Hidden-Veg Chicken Fajitas",
+    "description": "Build-your-own fajitas where the filling hides more veg than it shows.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 20,
+    "cookMinutes": 20,
+    "tags": [
+      "chicken",
+      "mexican",
+      "quick",
+      "hands-on"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "red pepper",
+        "howHidden": "sliced very finely so it softens into the chicken"
+      },
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated and cooked down into the filling"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated and cooked down into the filling"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "sliced thinly and softened"
+      },
+      {
+        "vegetable": "tomato",
+        "howHidden": "blitzed with roasted pepper into a smooth salsa"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken breast",
+        "quantity": 600,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "red pepper",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "courgette",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "tomato",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "lime",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "tortilla wrap",
+        "quantity": 8,
+        "unit": "piece",
+        "section": "bakery"
+      },
+      {
+        "name": "cheddar",
+        "quantity": 100,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "soured cream",
+        "quantity": 100,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "fajita seasoning",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "tomato purée",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Slice the chicken into thin strips and toss with the fajita seasoning.",
+      "Slice the peppers and onion very finely; grate the courgette and carrot.",
+      "Fry the chicken in 1 tbsp oil for 5–6 minutes until cooked; remove.",
+      "Add the remaining oil, peppers and onion; cook 5 minutes, then add the grated veg and garlic and cook 5 more until soft.",
+      "Return the chicken and squeeze over the lime.",
+      "For the salsa, roast one of the peppers (or use jarred roasted pepper), then blend with the tomatoes, tomato purée and a pinch of salt.",
+      "Warm the wraps and serve with grated cheddar, soured cream and the salsa for everyone to build their own."
+    ]
+  },
+  {
+    "id": "steak-with-veg-loaded-mash",
+    "title": "Steak with Veg-Loaded Mash",
+    "description": "A proper steak night, sitting on a mash that's quietly half vegetables.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "beef",
+      "steak",
+      "comfort"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "cauliflower",
+        "howHidden": "boiled with the potatoes and mashed in; it disappears completely"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "boiled and mashed in for sweetness and colour"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "softened into a quick peppercorn-free onion gravy"
+      },
+      {
+        "vegetable": "mushroom",
+        "howHidden": "finely chopped into the gravy"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "beef steak",
+        "quantity": 600,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "potato",
+        "quantity": 800,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "cauliflower",
+        "quantity": 300,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "mushroom",
+        "quantity": 150,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "butter",
+        "quantity": 50,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "milk",
+        "quantity": 80,
+        "unit": "ml",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "beef stock cube",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "plain flour",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Peel and chop the potatoes, cauliflower and carrots; boil in salted water for 20 minutes until very tender.",
+      "Meanwhile, soften the sliced onions and finely chopped mushrooms in a little butter for 10 minutes. Stir in the flour, then 400ml stock made from the cube; simmer until glossy.",
+      "Mash the drained veg with butter, milk, salt and pepper until smooth.",
+      "Season the steaks. Heat the oil in a hot pan and sear 2–3 minutes a side for medium, or longer for well done for the kids.",
+      "Rest the steaks for 5 minutes, then slice thinly for small hands.",
+      "Serve with the veg-loaded mash and onion and mushroom gravy."
+    ]
+  },
+  {
+    "id": "bulk-tuna-salad-pitta-filling",
+    "title": "Bulk Tuna Salad Pitta Filling",
+    "description": "The make-ahead lunch that keeps the weekdays fed: crunchy, creamy and gone by Friday.",
+    "favourite": true,
+    "batchCook": true,
+    "mealType": "lunch",
+    "servings": 8,
+    "prepMinutes": 15,
+    "cookMinutes": 0,
+    "tags": [
+      "fish",
+      "tuna",
+      "lunch",
+      "batch",
+      "no-cook",
+      "make-ahead"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "celery",
+        "howHidden": "finely diced for crunch that blends into the creamy filling"
+      },
+      {
+        "vegetable": "apple",
+        "howHidden": "grated or finely diced for sweetness"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "tinned tuna",
+        "quantity": 4,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "celery",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "apple",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "cheddar",
+        "quantity": 150,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "walnut",
+        "quantity": 60,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "dried cranberry",
+        "quantity": 60,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "mayonnaise",
+        "quantity": 6,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "Greek yoghurt",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "pitta bread",
+        "quantity": 8,
+        "unit": "piece",
+        "section": "bakery"
+      }
+    ],
+    "steps": [
+      "Drain the tuna well and flake it into a large bowl.",
+      "Finely dice the celery, dice or grate the apple (toss the apple in a little lemon juice), grate the cheddar and roughly chop the walnuts.",
+      "Mix the mayonnaise, yoghurt, remaining lemon juice and pepper.",
+      "Fold everything together with the cranberries until well combined.",
+      "Store in an airtight container in the fridge for up to 3 days. Keep the pitta separate so it stays fresh.",
+      "To serve, spoon into warmed pitta. Makes about 8 pitta lunches."
+    ]
+  },
+  {
+    "id": "hidden-veg-grilled-cheese",
+    "title": "Hidden-Veg Grilled Cheese",
+    "description": "The classic golden toastie, with a butternut secret melted into the cheese.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "lunch",
+    "servings": 4,
+    "prepMinutes": 10,
+    "cookMinutes": 15,
+    "tags": [
+      "vegetarian",
+      "lunch",
+      "quick",
+      "kid-friendly",
+      "toastie"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "butternut squash",
+        "howHidden": "roasted and blended smooth, then mixed into the grated cheese"
+      },
+      {
+        "vegetable": "courgette",
+        "howHidden": "finely grated, squeezed dry and mixed into the cheese"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "bread",
+        "quantity": 8,
+        "unit": "slice",
+        "section": "bakery"
+      },
+      {
+        "name": "cheddar",
+        "quantity": 250,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "butternut squash",
+        "quantity": 200,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "courgette",
+        "quantity": 0.5,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "butter",
+        "quantity": 30,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Peel and dice the butternut, toss with the oil and roast at 200°C for 25 minutes until soft (or use leftover roasted butternut). Blend until smooth and cool.",
+      "Grate the cheddar and the courgette; squeeze the courgette dry in a clean tea towel.",
+      "Mix the cheese with 3–4 tbsp butternut purée, the courgette and a pinch of salt.",
+      "Butter the outside of the bread slices and fill with the cheese mixture.",
+      "Cook in a frying pan over medium-low heat for 3–4 minutes a side until golden and melted, pressing gently.",
+      "Cut into triangles or fingers and serve warm."
+    ]
+  },
+  {
+    "id": "roast-butternut-chicken-salad",
+    "title": "Roast Butternut & Chicken Salad",
+    "description": "Sweet roasted butternut, juicy chicken and tangy goat's cheese: veg in plain sight and proud of it.",
+    "favourite": true,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "chicken",
+      "salad",
+      "oven"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "butternut squash",
+        "howHidden": "roasted until caramelised and sweet, so kids happily eat it visible"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "butternut squash",
+        "quantity": 700,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "chicken breast",
+        "quantity": 500,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "goat's cheese",
+        "quantity": 120,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "walnut",
+        "quantity": 60,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "rocket",
+        "quantity": 100,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "balsamic glaze",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 210°C. Peel and cube the butternut, toss with 2 tbsp oil, salt and pepper, and roast for 25–30 minutes until tender and caramelised.",
+      "Season the chicken, rub with the remaining oil and pan-fry or bake for 6–7 minutes a side until cooked through. Rest, then slice.",
+      "Toast the walnuts in a dry pan for 2–3 minutes.",
+      "Scatter the rocket on a platter, top with butternut and chicken.",
+      "Crumble over the goat's cheese, add the walnuts and drizzle with balsamic glaze."
+    ]
+  },
+  {
+    "id": "hidden-veg-bolognese",
+    "title": "Hidden-Veg Bolognese",
+    "description": "A big pot of ragù with a vegetable headcount higher than the meat's.",
+    "favourite": false,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 8,
+    "prepMinutes": 20,
+    "cookMinutes": 45,
+    "tags": [
+      "mince",
+      "beef",
+      "pasta",
+      "batch",
+      "freezer-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated into the sauce"
+      },
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated and cooked down"
+      },
+      {
+        "vegetable": "mushroom",
+        "howHidden": "finely chopped so they vanish and add savouriness"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "finely diced base"
+      },
+      {
+        "vegetable": "celery",
+        "howHidden": "finely diced base"
+      },
+      {
+        "vegetable": "red lentil",
+        "howHidden": "simmered until they dissolve into the sauce"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "beef mince",
+        "quantity": 800,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "onion",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "celery",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "courgette",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "mushroom",
+        "quantity": 200,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red lentil",
+        "quantity": 80,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "chopped tomatoes",
+        "quantity": 800,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "tomato purée",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "beef stock cube",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "spaghetti",
+        "quantity": 500,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 50,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Finely dice the onion, celery and mushrooms; grate the carrot and courgette.",
+      "Soften the onion, celery, carrot and mushrooms in the oil for 10 minutes, then add the courgette and garlic for 3 minutes.",
+      "Add the mince and brown well.",
+      "Stir in the tomato purée, chopped tomatoes, rinsed lentils, crumbled stock cube, oregano and 250ml water. Season.",
+      "Simmer for 35–40 minutes until thick and the lentils have dissolved.",
+      "Serve half with spaghetti and parmesan; cool and freeze the rest in portions for up to 3 months."
+    ]
+  },
+  {
+    "id": "chicken-meatballs-veg-sauce",
+    "title": "Chicken Meatballs in Veg-Packed Sauce",
+    "description": "Little chicken meatballs in a sauce that smuggled in half the veg drawer.",
+    "favourite": false,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 8,
+    "prepMinutes": 25,
+    "cookMinutes": 35,
+    "tags": [
+      "chicken",
+      "meatballs",
+      "batch",
+      "freezer-friendly",
+      "kid-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated into the meatball mix"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated into the sauce"
+      },
+      {
+        "vegetable": "red pepper",
+        "howHidden": "roasted and blended into the sauce"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "softened into the sauce"
+      },
+      {
+        "vegetable": "spinach",
+        "howHidden": "wilted and blended into the sauce"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken mince",
+        "quantity": 800,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "courgette",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "egg",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 60,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "parmesan",
+        "quantity": 40,
+        "unit": "g",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red pepper",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "baby spinach",
+        "quantity": 80,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "chopped tomatoes",
+        "quantity": 800,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "dried oregano",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "pasta",
+        "quantity": 500,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Grate the courgette and squeeze dry. Mix with the chicken mince, egg, breadcrumbs, parmesan, salt and pepper.",
+      "Roll into about 32 small meatballs.",
+      "Brown the meatballs in 2 tbsp oil and set aside.",
+      "Soften the diced onion and grated carrot in the remaining oil, add the chopped peppers and garlic, and cook 8 minutes.",
+      "Add the chopped tomatoes and oregano, simmer 15 minutes, then add the spinach.",
+      "Blend the sauce smooth, return the meatballs and simmer 10 minutes until cooked through.",
+      "Serve half with pasta; freeze the rest in portions."
+    ]
+  },
+  {
+    "id": "mild-chicken-coconut-curry",
+    "title": "Mild Chicken & Hidden-Veg Curry",
+    "description": "Golden, creamy and gentle: a curry where the heat is low and the veg count is high.",
+    "favourite": false,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 6,
+    "prepMinutes": 15,
+    "cookMinutes": 30,
+    "tags": [
+      "chicken",
+      "curry",
+      "batch",
+      "freezer-friendly",
+      "mild"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "sweet potato",
+        "howHidden": "cubed and simmered until it softens into the sauce"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated into the sauce"
+      },
+      {
+        "vegetable": "red pepper",
+        "howHidden": "blended into the sauce"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "softened into the base"
+      },
+      {
+        "vegetable": "spinach",
+        "howHidden": "wilted in at the end"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken breast",
+        "quantity": 700,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "onion",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "sweet potato",
+        "quantity": 400,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "red pepper",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "baby spinach",
+        "quantity": 80,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "garlic clove",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "ginger",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "produce"
+      },
+      {
+        "name": "mild curry powder",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "coconut milk",
+        "quantity": 400,
+        "unit": "ml",
+        "section": "pantry"
+      },
+      {
+        "name": "chicken stock cube",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "rice",
+        "quantity": 400,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Dice the chicken, onion and sweet potato; grate the carrots.",
+      "Soften the onion and carrot in the oil for 6 minutes, then add garlic, ginger and curry powder for 1 minute.",
+      "Add the chicken and brown lightly.",
+      "Add the sweet potato, chopped red pepper, coconut milk and 200ml stock. Simmer 20 minutes until the sweet potato is tender.",
+      "Remove the chicken pieces with a slotted spoon, blend the sauce smooth with a stick blender, then return the chicken.",
+      "Stir in the spinach until wilted and season.",
+      "Serve with rice; freeze leftovers in portions."
+    ]
+  },
+  {
+    "id": "salmon-sweet-potato-fishcakes",
+    "title": "Salmon & Sweet Potato Fishcakes",
+    "description": "Golden patties of salmon and sweet potato, crisp outside and soft within.",
+    "favourite": false,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 6,
+    "prepMinutes": 25,
+    "cookMinutes": 30,
+    "tags": [
+      "fish",
+      "salmon",
+      "batch",
+      "freezer-friendly",
+      "kid-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "sweet potato",
+        "howHidden": "mashed as the base of the fishcake"
+      },
+      {
+        "vegetable": "spring onion",
+        "howHidden": "finely sliced into the mix"
+      },
+      {
+        "vegetable": "pea",
+        "howHidden": "stirred into the mash"
+      },
+      {
+        "vegetable": "lemon",
+        "howHidden": "zest in the mix for freshness"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "salmon fillet",
+        "quantity": 500,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "sweet potato",
+        "quantity": 700,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "frozen peas",
+        "quantity": 100,
+        "unit": "g",
+        "section": "frozen"
+      },
+      {
+        "name": "spring onion",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "lemon",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "egg",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 100,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "plain flour",
+        "quantity": 30,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Peel and cube the sweet potatoes and boil for 15 minutes until tender; drain and mash.",
+      "Place the salmon on a tray, drizzle with a little oil and bake at 200°C for 12–15 minutes. Flake, discarding skin.",
+      "Mix the sweet potato with the salmon, peas, finely sliced spring onions, lemon zest, salt and pepper.",
+      "Shape into 12 patties. Freeze any you won't eat now, uncooked, on a tray, then bag them.",
+      "Coat in flour, beaten egg and breadcrumbs.",
+      "Fry in the oil for 3–4 minutes a side, or bake at 200°C for 20 minutes, until golden.",
+      "Serve with lemon wedges and salad or peas."
+    ]
+  },
+  {
+    "id": "honey-mustard-chicken-traybake",
+    "title": "Honey Mustard Chicken Traybake",
+    "description": "One tray, lots of roasted veg, and barely a washing-up complaint.",
+    "favourite": false,
+    "batchCook": false,
+    "mealType": "dinner",
+    "servings": 4,
+    "prepMinutes": 15,
+    "cookMinutes": 40,
+    "tags": [
+      "chicken",
+      "oven",
+      "traybake",
+      "one-pan"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "butternut squash",
+        "howHidden": "roasted sweet alongside the chicken"
+      },
+      {
+        "vegetable": "red onion",
+        "howHidden": "roasted until soft and sweet"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "roasted until caramelised; can be blended into a quick pan gravy"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "chicken thigh",
+        "quantity": 800,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "butternut squash",
+        "quantity": 500,
+        "unit": "g",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "red onion",
+        "quantity": 2,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "honey",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "Dijon mustard",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 3,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "dried thyme",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Heat the oven to 200°C. Peel and cube the butternut, cut the carrots into chunks and cut the red onions into wedges.",
+      "Toss the veg with 2 tbsp oil, thyme, salt and pepper in a large roasting tray.",
+      "Mix the honey, mustard and remaining oil; coat the chicken thighs.",
+      "Nestle the chicken among the veg and roast for 35–40 minutes until the chicken is cooked and the veg caramelised.",
+      "For fussy eaters, blend some of the soft roasted veg with a splash of water into a sauce to spoon over."
+    ]
+  },
+  {
+    "id": "turkey-burger-hidden-veg",
+    "title": "Turkey Burgers with Hidden Veg",
+    "description": "Juicy turkey burgers with courgette and carrot hiding inside the patty.",
+    "favourite": false,
+    "batchCook": true,
+    "mealType": "dinner",
+    "servings": 6,
+    "prepMinutes": 20,
+    "cookMinutes": 15,
+    "tags": [
+      "turkey",
+      "mince",
+      "burger",
+      "batch",
+      "freezer-friendly",
+      "kid-friendly"
+    ],
+    "hiddenVeg": [
+      {
+        "vegetable": "courgette",
+        "howHidden": "grated into the mince"
+      },
+      {
+        "vegetable": "carrot",
+        "howHidden": "grated into the mince"
+      },
+      {
+        "vegetable": "onion",
+        "howHidden": "grated into the mince"
+      },
+      {
+        "vegetable": "tomato",
+        "howHidden": "blitzed into a ketchup-style sauce"
+      }
+    ],
+    "ingredients": [
+      {
+        "name": "turkey mince",
+        "quantity": 700,
+        "unit": "g",
+        "section": "meat-fish"
+      },
+      {
+        "name": "courgette",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "carrot",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "onion",
+        "quantity": 0.5,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "egg",
+        "quantity": 1,
+        "unit": "piece",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "breadcrumbs",
+        "quantity": 50,
+        "unit": "g",
+        "section": "pantry"
+      },
+      {
+        "name": "paprika",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "garlic powder",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "burger bun",
+        "quantity": 6,
+        "unit": "piece",
+        "section": "bakery"
+      },
+      {
+        "name": "cheddar",
+        "quantity": 6,
+        "unit": "slice",
+        "section": "dairy-eggs"
+      },
+      {
+        "name": "tomato",
+        "quantity": 3,
+        "unit": "piece",
+        "section": "produce"
+      },
+      {
+        "name": "tomato purée",
+        "quantity": 1,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "honey",
+        "quantity": 1,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "olive oil",
+        "quantity": 2,
+        "unit": "tbsp",
+        "section": "pantry"
+      },
+      {
+        "name": "salt",
+        "quantity": 0.5,
+        "unit": "tsp",
+        "section": "pantry"
+      },
+      {
+        "name": "black pepper",
+        "quantity": 0.25,
+        "unit": "tsp",
+        "section": "pantry"
+      }
+    ],
+    "steps": [
+      "Grate the courgette, carrot and onion; squeeze the courgette dry.",
+      "Mix with the turkey mince, egg, breadcrumbs, paprika, garlic powder, salt and pepper.",
+      "Shape into 6 patties. Freeze extras between baking paper.",
+      "Cook in the oil over medium heat for 6–7 minutes a side until cooked through (internal 74°C). Top with cheddar to melt.",
+      "Blend the tomatoes with the tomato purée and honey for a quick sauce.",
+      "Serve in buns with the sauce."
+    ]
+  }
+]
