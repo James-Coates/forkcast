@@ -1,0 +1,37 @@
+"use client";
+
+import Image from "next/image";
+import { useState } from "react";
+
+export function MealPhoto({
+  title,
+  imageUrl,
+  priority = false,
+  className = "",
+}: {
+  title: string;
+  imageUrl?: string | null;
+  priority?: boolean;
+  className?: string;
+}) {
+  const [failed, setFailed] = useState(false);
+  const show = Boolean(imageUrl) && !failed;
+  return (
+    <div className={`meal-photo ${className}`}>
+      {show && imageUrl ? (
+        <Image
+          src={imageUrl}
+          alt={title}
+          fill
+          sizes="(max-width: 720px) 100vw, 480px"
+          priority={priority}
+          onError={() => setFailed(true)}
+        />
+      ) : (
+        <div className="meal-fallback">
+          <strong>{title}</strong>
+        </div>
+      )}
+    </div>
+  );
+}

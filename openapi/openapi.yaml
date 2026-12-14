@@ -1,0 +1,536 @@
+openapi: 3.1.0
+info:
+  title: Forkcast API
+  version: 0.1.0
+  description: |
+    Household meal plan, recipes, and shopping list.
+    Authenticate with a parent session cookie or `Authorization: Bearer fc_...`.
+    Token create and revoke are parent-session only.
+servers:
+  - url: /api/v1
+paths:
+  /health:
+    get:
+      summary: Liveness, data mode, and whether an LLM key is set
+      security: []
+      responses:
+        "200":
+          description: OK
+  /household:
+    get:
+      summary: Household, members, and staples
+      responses:
+        "200":
+          description: Household view
+    patch:
+      summary: Rename the household
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+      responses:
+        "200":
+          description: Updated household
+  /list:
+    get:
+      summary: Active week, meals, and shopping list
+      responses:
+        "200":
+          description: List view
+  /weeks:
+    post:
+      summary: Ensure an active week and return the list
+      responses:
+        "200":
+          description: List view
+  /weeks/current:
+    get:
+      summary: Same payload as GET /list
+      responses:
+        "200":
+          description: List view
+  /weeks/current/finish:
+    post:
+      summary: Finish the shop and roll unticked items forward
+      responses:
+        "200":
+          description: The new week's list
+  /list/items:
+    post:
+      summary: Add a one-off
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                quantity:
+                  type: number
+                  nullable: true
+                unit:
+                  type: string
+                  nullable: true
+                section:
+                  type: string
+                  nullable: true
+      responses:
+        "200":
+          description: Updated list
+  /list/items/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    patch:
+      summary: Tick or untick a line
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [checked]
+              properties:
+                checked:
+                  type: boolean
+      responses:
+        "200":
+          description: Updated list
+    delete:
+      summary: Remove a line
+      responses:
+        "200":
+          description: Updated list
+  /weeks/current/meals:
+    post:
+      summary: Add a saved recipe or a new idea to this week
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                recipeId:
+                  type: string
+                idea:
+                  $ref: "#/components/schemas/Idea"
+      responses:
+        "200":
+          description: Updated list
+  /weeks/current/meals/{recipeId}:
+    parameters:
+      - name: recipeId
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Remove a meal from this week
+      responses:
+        "200":
+          description: Updated list
+  /recipes:
+    get:
+      summary: Recipes in this household
+      responses:
+        "200":
+          description: Recipe list
+    post:
+      summary: Create a recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecipeInput"
+      responses:
+        "200":
+          description: Created recipe
+  /recipes/import:
+    post:
+      summary: Upsert recipes from JSON, or load the committed starter file
+      description: |
+        Body may be a recipe array, `{ "recipes": [ ... ] }`, or `{ "starter": true }`
+        to load `data/recipes.json`. Matching titles are updated.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              oneOf:
+                - type: array
+                  items:
+                    $ref: "#/components/schemas/SeedRecipe"
+                - type: object
+                  properties:
+                    starter:
+                      type: boolean
+                    recipes:
+                      type: array
+                      items:
+                        $ref: "#/components/schemas/SeedRecipe"
+      responses:
+        "200":
+          description: Counts
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  created:
+                    type: integer
+                  updated:
+                    type: integer
+  /recipes/from-idea:
+    post:
+      summary: Save an idea as a recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idea]
+              properties:
+                idea:
+                  $ref: "#/components/schemas/Idea"
+                addToWeek:
+                  type: boolean
+      responses:
+        "200":
+          description: Recipe, and the list if it was added to the week
+  /recipes/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    get:
+      summary: Recipe and its feedback
+      responses:
+        "200":
+          description: Recipe detail
+    patch:
+      summary: Update a recipe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RecipeInput"
+      responses:
+        "200":
+          description: Updated recipe
+    delete:
+      summary: Delete a recipe
+      responses:
+        "200":
+          description: OK
+  /recipes/{id}/image:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Attach or regenerate a meal photo
+      description: |
+        Send `{ "imageUrl": "https://…" }` to store a picture the caller already has.
+        An empty body asks Forkcast to generate one in the background. The response
+        `{ "pending": true }` means the photo will appear on the recipe when it is ready.
+        Without an image API key, `pending` is false and the app keeps the warm plate placeholder.
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                imageUrl:
+                  type: string
+      responses:
+        "200":
+          description: Updated recipe, or a pending generation
+  /recipes/{id}/feedback:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    post:
+      summary: Record how the meal went
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sentiment]
+              properties:
+                sentiment:
+                  type: string
+                  enum: [loved, mixed, refused]
+                note:
+                  type: string
+      responses:
+        "200":
+          description: Feedback row
+  /suggestions/deck:
+    post:
+      summary: Swipe deck for this week
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                steer:
+                  $ref: "#/components/schemas/Steer"
+                skipTitles:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: Deck cards
+  /suggestions/draft:
+    post:
+      summary: Draft a full recipe for an idea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [idea]
+              properties:
+                idea:
+                  $ref: "#/components/schemas/Idea"
+      responses:
+        "200":
+          description: Recipe draft
+  /staples:
+    get:
+      summary: Staple rules
+      responses:
+        "200":
+          description: Staples
+    put:
+      summary: Replace staple rules
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [staples]
+              properties:
+                staples:
+                  type: array
+                  items:
+                    type: object
+      responses:
+        "200":
+          description: Staples
+  /staples/decisions:
+    post:
+      summary: Answer an ask-each-time staple for this shop
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, include]
+              properties:
+                name:
+                  type: string
+                include:
+                  type: boolean
+      responses:
+        "200":
+          description: Updated list
+  /tokens:
+    get:
+      summary: List API tokens
+      description: Parent session only.
+      responses:
+        "200":
+          description: Tokens, without the secret
+    post:
+      summary: Create an API token
+      description: Parent session only. The secret is returned once.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+      responses:
+        "200":
+          description: Token record plus the secret
+  /tokens/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+    delete:
+      summary: Revoke an API token
+      description: Parent session only.
+      responses:
+        "200":
+          description: OK
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: forkcast_session
+  schemas:
+    MealType:
+      type: string
+      enum: [dinner, lunch]
+    Idea:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        blurb:
+          type: string
+        tags:
+          type: array
+          items:
+            type: string
+        isBatchCook:
+          type: boolean
+        hiddenVeg:
+          type: string
+        freshness:
+          type: string
+          enum: [classic, new]
+        mealType:
+          $ref: "#/components/schemas/MealType"
+    Steer:
+      type: object
+      properties:
+        chicken:
+          type: boolean
+        fish:
+          type: boolean
+        batch:
+          type: boolean
+        fresh:
+          type: boolean
+        lunch:
+          type: boolean
+    Ingredient:
+      type: object
+      required: [name]
+      properties:
+        name:
+          type: string
+        quantity:
+          type: number
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+          description: tinned goods counted as piece are normalised to tin
+        section:
+          type: string
+          description: Produce, Bakery, Dairy & eggs, Meat & fish, Pantry, Frozen, Household, Other. Slugs such as meat-fish are accepted on import.
+    RecipeInput:
+      type: object
+      required: [title]
+      properties:
+        title:
+          type: string
+        summary:
+          type: string
+        ingredients:
+          type: array
+          items:
+            $ref: "#/components/schemas/Ingredient"
+        steps:
+          type: array
+          items:
+            type: string
+        hiddenVegNotes:
+          type: string
+        isBatchCook:
+          type: boolean
+        batchMultiplier:
+          type: number
+        tags:
+          type: array
+          items:
+            type: string
+        mealType:
+          $ref: "#/components/schemas/MealType"
+        favourite:
+          type: boolean
+        servings:
+          type: integer
+          nullable: true
+        prepMinutes:
+          type: integer
+          nullable: true
+        cookMinutes:
+          type: integer
+          nullable: true
+        imageUrl:
+          type: string
+          nullable: true
+          description: Public photo URL. Starter recipes use the recipe-images bucket at starter/<id>.webp. Omit it and Forkcast generates one in the background when Supabase and an image key are set.
+    SeedRecipe:
+      allOf:
+        - $ref: "#/components/schemas/RecipeInput"
+        - type: object
+          properties:
+            description:
+              type: string
+            batchCook:
+              type: boolean
+            meal_type:
+              type: string
+            hiddenVeg:
+              type: array
+              items:
+                type: object
+                properties:
+                  vegetable:
+                    type: string
+                  howHidden:
+                    type: string
+            favourite:
+              type: boolean
+security:
+  - bearerAuth: []
+  - cookieAuth: []
