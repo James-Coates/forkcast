@@ -8,11 +8,13 @@ export function MealPhoto({
   imageUrl,
   priority = false,
   className = "",
+  showFallbackTitle = true,
 }: {
   title: string;
   imageUrl?: string | null;
   priority?: boolean;
   className?: string;
+  showFallbackTitle?: boolean;
 }) {
   const [failed, setFailed] = useState(false);
   const show = Boolean(imageUrl) && !failed;
@@ -29,7 +31,7 @@ export function MealPhoto({
         />
       ) : (
         <div className="meal-fallback">
-          <strong>{title}</strong>
+          {showFallbackTitle ? <strong>{title}</strong> : null}
         </div>
       )}
     </div>

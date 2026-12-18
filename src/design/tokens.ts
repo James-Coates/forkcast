@@ -1,57 +1,52 @@
 /**
- * Forkcast look-and-feel. Tweak colours, radii, type and motion here.
+ * Forkcast look. Light only.
+ * Switzer, warm off-white, near-black, sage, and coral for the occasional emphasis.
  * CSS variables are injected from `tokenCss` in the root layout.
- * Framer Motion should import `motion` from this file, not invent its own springs.
- *
- * Contrast (cream background, white or ink text):
- * - ink on cream, and white on tomato / avocado, are intended to clear WCAG AA for body text.
- * - butternut is an accent behind ink, not behind white text.
  */
 
 export const tokens = {
   color: {
-    cream: "#FFF6EA",
-    creamDeep: "#F3E2C8",
-    card: "#FFFCF7",
-    ink: "#2A1810",
-    muted: "#5C4336",
-    line: "rgba(42, 24, 16, 0.12)",
-    lineStrong: "rgba(42, 24, 16, 0.28)",
-    tomato: "#C43228",
-    tomatoDeep: "#9A261E",
-    tomatoSoft: "#F8D2C8",
-    avocado: "#176B34",
-    avocadoDeep: "#0F4E26",
-    avocadoSoft: "#E3F5E6",
-    butternut: "#E07A12",
-    butternutDeep: "#B8610A",
-    butternutSoft: "#FFE6C2",
-    white: "#FFFCF7",
+    cream: "#FAF9F6",
+    creamDeep: "#F0EEE8",
+    card: "#FFFFFF",
+    ink: "#232220",
+    muted: "#68635D",
+    line: "#EAE7E1",
+    lineStrong: "#DFDBD3",
+    tomato: "#F46B50",
+    tomatoDeep: "#E25A40",
+    tomatoSoft: "#FDE4DE",
+    avocado: "#335521",
+    avocadoDeep: "#2A461B",
+    avocadoSoft: "#DCE8D5",
+    butternut: "#F46B50",
+    butternutDeep: "#AE3D23",
+    butternutSoft: "#F6E7D8",
+    white: "#FFFFFF",
   },
   radius: {
-    sticker: "32px",
-    card: "28px",
-    control: "18px",
+    sticker: "28px",
+    card: "16px",
+    control: "15px",
     pill: "999px",
   },
   type: {
-    display: "3rem",
-    title: "1.7rem",
-    body: "1.05rem",
-    small: "0.95rem",
-    eyebrow: "0.78rem",
+    display: "clamp(28px, 3vw, 34px)",
+    title: "20px",
+    body: "16px",
+    small: "14px",
+    eyebrow: "13px",
   },
   shadow: {
-    sticker: "0 1px 0 rgba(255,255,255,0.8) inset, 5px 8px 0 rgba(42, 24, 16, 0.06), 0 18px 40px rgba(90, 40, 16, 0.12)",
-    soft: "0 16px 36px rgba(90, 40, 16, 0.12)",
-    press: "2px 3px 0 rgba(42, 24, 16, 0.08)",
+    sticker: "none",
+    soft: "none",
+    press: "none",
   },
   space: {
-    nav: "92px",
+    nav: "28px",
   },
 } as const;
 
-/** Springs for swipe, snap-back and little pops. Lower damping = bouncier. */
 export const motion = {
   settle: { type: "spring" as const, stiffness: 520, damping: 14, mass: 0.72 },
   fling: { type: "spring" as const, stiffness: 460, damping: 22, mass: 0.62 },
@@ -60,18 +55,18 @@ export const motion = {
 } as const;
 
 export const cardFills = [
-  { from: "#E2533E", to: "#C43228", ink: "#FFF6EA" },
-  { from: "#F0A24A", to: "#E07A12", ink: "#2A1810" },
-  { from: "#3D9A56", to: "#176B34", ink: "#FFF6EA" },
-  { from: "#F27A4A", to: "#C4472A", ink: "#FFF6EA" },
+  { from: "#F46B50", to: "#E25A40", ink: "#30140C" },
+  { from: "#F6E7D8", to: "#E7C9A8", ink: "#232220" },
+  { from: "#DCE8D5", to: "#C5D8BA", ink: "#232220" },
+  { from: "#FDE4DE", to: "#F46B50", ink: "#30140C" },
 ] as const;
 
 export const confettiColors = [
   tokens.color.tomato,
   tokens.color.avocado,
-  tokens.color.butternut,
+  tokens.color.avocadoSoft,
   tokens.color.butternutSoft,
-  tokens.color.tomatoSoft,
+  tokens.color.ink,
 ] as const;
 
 function vars(entries: Record<string, string>) {

@@ -1,13 +1,9 @@
 import type { Metadata, Viewport } from "next";
 
 export const preferredRegion = "fra1";
-import { Fraunces, Nunito } from "next/font/google";
 import { Pwa } from "@/components/pwa";
 import { tokenCss } from "@/design/tokens";
 import "./globals.css";
-
-const sans = Nunito({ subsets: ["latin"], variable: "--font-sans", weight: ["500", "700", "800"] });
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
 
 export const metadata: Metadata = {
   title: { default: "Forkcast", template: "%s · Forkcast" },
@@ -30,7 +26,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#C43228",
+  themeColor: "#FAF9F6",
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
@@ -38,7 +34,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${display.variable}`}>
+    <html lang="en">
       <body>
         <style dangerouslySetInnerHTML={{ __html: tokenCss }} />
         <Pwa />

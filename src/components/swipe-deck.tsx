@@ -224,13 +224,13 @@ function Card({ card, onAction, disabled }: { card: DeckCard; onAction: (action:
       aria-label={card.title}
     >
       <Art card={card} />
-      <motion.div className="stamp" style={{ opacity: yesOpacity, right: 18, color: "#176B34" }}>
+      <motion.div className="stamp" style={{ opacity: yesOpacity, right: 18, color: "#335521" }}>
         Yes
       </motion.div>
-      <motion.div className="stamp" style={{ opacity: noOpacity, left: 18, color: "#C43228" }}>
+      <motion.div className="stamp" style={{ opacity: noOpacity, left: 18, color: "#F46B50" }}>
         Not now
       </motion.div>
-      <motion.div className="stamp" style={{ opacity: saveOpacity, left: 18, top: 78, color: "#B8610A" }}>
+      <motion.div className="stamp" style={{ opacity: saveOpacity, left: 18, top: 78, color: "#232220" }}>
         Keep it
       </motion.div>
       <div className="deck-body">

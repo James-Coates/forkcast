@@ -16,9 +16,7 @@ export default async function LoginPage() {
   return (
     <main className="login-screen">
       <div className="stack" style={{ marginBottom: 28 }}>
-        <p className="eyebrow" style={{ color: "rgba(255,250,244,0.8)" }}>
-          Forkcast
-        </p>
+        <p className="eyebrow">Forkcast</p>
         <h1 style={{ fontSize: "var(--text-display)" }}>What’s for dinner?</h1>
         <p>Two adults, one list, and a butler who doesn’t eat.</p>
       </div>
