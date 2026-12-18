@@ -1,4 +1,4 @@
-const SHELL = "forkcast-shell-v1";
+const SHELL = "forkcast-shell-v2";
 
 const PRECACHE = [
   "/offline.html",
@@ -8,6 +8,8 @@ const PRECACHE = [
   "/icons/maskable-512.png",
   "/apple-touch-icon.png",
   "/manifest.webmanifest",
+  "/fonts/switzer-400.woff2",
+  "/fonts/switzer-700.woff2",
 ];
 
 self.addEventListener("install", (event) => {
@@ -37,6 +39,8 @@ function isStaticAsset(url) {
   return (
     url.pathname.startsWith("/_next/static/") ||
     url.pathname.startsWith("/icons/") ||
+    url.pathname.startsWith("/fonts/") ||
+    url.pathname.startsWith("/groceries/") ||
     url.pathname === "/apple-touch-icon.png" ||
     url.pathname === "/manifest.webmanifest" ||
     url.pathname === "/offline.html"

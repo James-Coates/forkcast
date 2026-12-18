@@ -80,35 +80,35 @@ export async function signOutAction() {
 export async function addItemAction(name: string) {
   const ctx = await getCtx();
   const list = await addListItem(ctx, { name });
-  refresh("/", "/list");
+  refresh("/", "/list", "/kitchen");
   return list;
 }
 
 export async function toggleItemAction(itemId: string, checked: boolean) {
   const ctx = await getCtx();
   const list = await setItemChecked(ctx, itemId, checked);
-  refresh("/", "/list");
+  refresh("/", "/list", "/kitchen");
   return list;
 }
 
 export async function removeItemAction(itemId: string) {
   const ctx = await getCtx();
   const list = await removeListItem(ctx, itemId);
-  refresh("/", "/list");
+  refresh("/", "/list", "/kitchen");
   return list;
 }
 
 export async function decideStapleAction(name: string, include: boolean) {
   const ctx = await getCtx();
   const list = await decideStaple(ctx, name, include);
-  refresh("/", "/list");
+  refresh("/", "/list", "/kitchen");
   return list;
 }
 
 export async function finishShopAction() {
   const ctx = await getCtx();
   const list = await finishWeek(ctx);
-  refresh("/", "/list", "/plan");
+  refresh("/", "/list", "/kitchen", "/plan");
   return list;
 }
 
@@ -116,7 +116,7 @@ export async function removeMealAction(formData: FormData) {
   const ctx = await getCtx();
   const recipeId = String(formData.get("recipeId") ?? "");
   if (recipeId) await removeRecipeFromWeek(ctx, recipeId);
-  refresh("/", "/plan", "/list");
+  refresh("/", "/plan", "/list", "/kitchen");
 }
 
 export async function loadDeckAction(steer: Steer, skipTitles: string[]) {
@@ -140,12 +140,12 @@ export async function cookCardAction(card: DeckCard) {
   const ctx = await getCtx();
   if (card.origin === "saved" && card.recipeId) {
     const list = await addRecipeToWeek(ctx, card.recipeId);
-    refresh("/", "/plan", "/list");
+    refresh("/", "/plan", "/list", "/kitchen");
     return list;
   }
   const saved = await saveIdea(ctx, asIdea(card), true);
   scheduleRecipeImage(ctx, saved.recipe);
-  refresh("/", "/plan", "/list", "/recipes");
+  refresh("/", "/plan", "/list", "/kitchen", "/recipes");
   return saved.list;
 }
 
@@ -206,7 +206,7 @@ export async function regenerateImageAction(recipeId: string) {
 export async function deleteRecipeAction(recipeId: string) {
   const ctx = await getCtx();
   await deleteRecipe(ctx, recipeId);
-  refresh("/recipes", "/plan", "/list");
+  refresh("/recipes", "/plan", "/list", "/kitchen");
   redirect("/recipes");
 }
 
@@ -229,7 +229,7 @@ export async function saveStaplesAction(
 ) {
   const ctx = await getCtx();
   const saved = await replaceStaples(ctx, staples);
-  refresh("/list", "/settings");
+  refresh("/list", "/kitchen", "/settings");
   return saved;
 }
 

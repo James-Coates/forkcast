@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { ToastHost } from "@/components/toast";
-import { BottomNav, ServiceWorker } from "@/components/shell";
+import { PageChrome, ServiceWorker } from "@/components/shell";
 import { getAuthIdentity, getSessionActor } from "@/lib/auth/session";
 import { getRepository } from "@/lib/data/get-repository";
 
@@ -15,11 +15,11 @@ export default async function MainLayout({ children }: { children: React.ReactNo
     redirect(identity ? "/welcome" : "/login");
   }
   return (
-    <div className="app-frame">
+    <div className="app-shell">
       <ServiceWorker />
       <ToastHost />
+      <PageChrome />
       {children}
-      <BottomNav />
     </div>
   );
 }
